@@ -23,17 +23,51 @@ permissions:
   contents: read
 
 env:
+  # A self-hosted runner can inherit GOROOT from the shell that started it.
+  GOROOT: ""
   GOLANGCI_LINT_VERSION: v2.16.0
   GOSEC_VERSION: v2.30.0
   GOVULNCHECK_VERSION: v1.9.0
 
 jobs:
+  # Queue macOS on the organization's own Mac whenever it is online, even when
+  # it is busy: waiting for it beats waiting for a hosted macOS runner. A fork
+  # pull request gets no secrets, so it uses a GitHub runner.
+  pick-macos:
+    name: Pick macOS runner
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      runner: ${{ steps.pick.outputs.runner }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ secrets.RUNNER_STATUS_TOKEN }}
+          ORG: ${{ github.repository_owner }}
+        run: |
+          online=0
+          if [ -n "$GH_TOKEN" ]; then
+            online=$(gh api "orgs/$ORG/actions/runners?per_page=100" --jq '[.runners[]
+              | select(.status == "online")
+              | select([.labels[].name] | contains(["self-hosted", "macOS", "ARM64"]))] | length') || online=0
+          fi
+          if [ "$online" -gt 0 ]; then
+            runner='["self-hosted", "macOS", "ARM64"]'
+          else
+            runner='"macos-latest"'
+          fi
+          echo "macOS jobs run on $runner"
+          echo "runner=$runner" >> "$GITHUB_OUTPUT"
+
   verify:
     name: ${{ matrix.os }} xdrun ci
+    needs: pick-macos
     # A draft pull request is still being written, so the matrix waits until
     # it is marked ready for review.
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-latest' && fromJSON(needs.pick-macos.outputs.runner) || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -43,6 +77,15 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
+      # The self-hosted Mac belongs to someone. Keep installed tools and the
+      # golangci-lint lock in the job's own directory, away from its owner's.
+      - name: Isolate the self-hosted runner
+        if: runner.environment == 'self-hosted'
+        run: |
+          mkdir -p "$RUNNER_TEMP/go-bin"
+          echo "GOBIN=$RUNNER_TEMP/go-bin" >> "$GITHUB_ENV"
+          echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/go-bin" >> "$GITHUB_PATH"
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
@@ -52,7 +95,8 @@ jobs:
           cache: false
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          enable-cache: true
+          # Caching on the self-hosted runner would upload its owner's files.
+          enable-cache: ${{ runner.environment == 'github-hosted' }}
       - name: Set up xdrun
         uses: phillarmonic/setup-drun@v2
         with:
@@ -67,8 +111,10 @@ jobs:
           version: ${{ env.GOLANGCI_LINT_VERSION }}
           install-mode: binary
           install-only: true
+          skip-cache: ${{ runner.environment != 'github-hosted' }}
           verify: false
       - name: Cache Go build data
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v6
         with:
           path: |
@@ -82,6 +128,7 @@ jobs:
       # pin. The module cache makes that a cost only when a pin moves.
       - name: Cache Go-installed tools
         id: tools
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v6
         with:
           path: ~/go/bin
