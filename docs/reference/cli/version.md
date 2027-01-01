@@ -17,6 +17,6 @@ lspdev --format json version
 
 `build_time_policy` says where the build time came from: `source_date_epoch` or
 `git_commit` for packed release builds, `vcs_time` when Go embedded VCS data,
-and `unknown` for an unstamped local build.
+and `unknown` when there is none, as with `go install` of a module version.
 
 It exits 0, or 2 when given an argument.

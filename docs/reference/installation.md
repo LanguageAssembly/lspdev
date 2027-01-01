@@ -66,8 +66,8 @@ Build-time policy in `lspdev version`:
 | --- | --- |
 | `source_date_epoch` | `SOURCE_DATE_EPOCH` was set while packing |
 | `git_commit` | pack used the HEAD committer unix time |
-| `vcs_time` | Go embedded `vcs.time` (`go install` of a module version) |
-| `unknown` | unstamped local build |
+| `vcs_time` | Go embedded `vcs.time` (a build inside a Git checkout) |
+| `unknown` | no build data, including `go install` of a module version |
 
 Reproducible timestamps use that unix epoch for archive member mtimes as well
 as `build_time`. Set `SOURCE_DATE_EPOCH` to rebuild a bit-identical archive,

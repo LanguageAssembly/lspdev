@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The installation and `version` references say that `go install` of a module version reports an `unknown` commit and build time. They had promised `vcs_time`.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added
