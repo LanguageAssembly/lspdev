@@ -5,7 +5,7 @@ import (
 	json "encoding/json/v2"
 	"strconv"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 // trimNamed trims value to the named structure.

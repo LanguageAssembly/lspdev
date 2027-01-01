@@ -5,12 +5,12 @@ import (
 	"flag"
 	"os"
 
-	appdiff "github.com/phillarmonic/lspdev/internal/app/diff"
-	appsnap "github.com/phillarmonic/lspdev/internal/app/snapshot"
-	"github.com/phillarmonic/lspdev/internal/diff"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/render"
-	"github.com/phillarmonic/lspdev/internal/snapshot"
+	appdiff "github.com/LanguageAssembly/lspdev/internal/app/diff"
+	appsnap "github.com/LanguageAssembly/lspdev/internal/app/snapshot"
+	"github.com/LanguageAssembly/lspdev/internal/diff"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/snapshot"
 )
 
 func init() {

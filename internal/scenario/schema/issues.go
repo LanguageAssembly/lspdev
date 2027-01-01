@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Issue is one problem in a suite, at a JSON pointer.

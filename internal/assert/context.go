@@ -3,9 +3,9 @@ package assert
 import (
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // Docs resolves a suite's document references against the live session:

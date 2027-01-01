@@ -7,10 +7,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all" // register every rule family
-	"github.com/phillarmonic/lspdev/internal/coverage"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all" // register every rule family
+	"github.com/LanguageAssembly/lspdev/internal/coverage"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 func init() {

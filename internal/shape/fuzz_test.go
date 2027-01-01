@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 // FuzzValidate checks arbitrary input against several rich types. It must

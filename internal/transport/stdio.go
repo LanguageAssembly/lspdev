@@ -6,7 +6,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/phillarmonic/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/process"
 )
 
 // Stdio launches the server and speaks LSP over its stdin and stdout.

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 // Options configure a Validator.

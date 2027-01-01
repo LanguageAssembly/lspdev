@@ -6,7 +6,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Exchange is one message the client sent and, when it was a request the

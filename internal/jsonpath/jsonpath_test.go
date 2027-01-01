@@ -4,7 +4,7 @@ import (
 	json "encoding/json/v2"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/jsonpath"
+	"github.com/LanguageAssembly/lspdev/internal/jsonpath"
 )
 
 func decode(t *testing.T, s string) any {

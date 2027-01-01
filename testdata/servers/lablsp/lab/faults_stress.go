@@ -5,7 +5,7 @@ import (
 	json "encoding/json/v2"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Stress faults break no single rule. They crash or wedge the server the

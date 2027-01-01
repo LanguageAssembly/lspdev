@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 func write(t *testing.T, dir, name, content string) {

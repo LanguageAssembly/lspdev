@@ -17,13 +17,13 @@ import (
 
 	json "encoding/json/v2"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all" // register the rules
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/proxy"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all" // register the rules
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/proxy"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 // Options configure a proxied session.

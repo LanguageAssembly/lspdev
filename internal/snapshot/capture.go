@@ -4,7 +4,7 @@ import (
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
 
-	"github.com/phillarmonic/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/client"
 )
 
 // FromClient builds the snapshot of an initialized client's server, as

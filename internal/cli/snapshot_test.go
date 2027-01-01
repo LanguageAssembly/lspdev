@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 func TestTwoSnapshotsAreByteIdentical(t *testing.T) {

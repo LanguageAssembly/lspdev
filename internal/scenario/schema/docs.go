@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/phillarmonic/lspdev/internal/fixture"
+	"github.com/LanguageAssembly/lspdev/internal/fixture"
 )
 
 // maxDocBytes bounds a workspace document read at load time.

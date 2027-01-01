@@ -11,7 +11,7 @@ with each case reported as a subtest. You don't need a separate CI step
 or a binary on the `PATH`.
 
 ```bash
-go get github.com/phillarmonic/lspdev
+go get github.com/LanguageAssembly/lspdev
 ```
 
 ## Run your suites
@@ -26,7 +26,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/lspdevtest"
+	"github.com/LanguageAssembly/lspdev/lspdevtest"
 	"example.com/mylang/server"
 )
 

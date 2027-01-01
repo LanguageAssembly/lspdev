@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 func TestWorkspaceDirIsCopiedWithMarkersStripped(t *testing.T) {

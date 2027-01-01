@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/client"
 )
 
 func TestRequestStreamedJoinsPartialResults(t *testing.T) {

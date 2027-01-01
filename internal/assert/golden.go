@@ -11,8 +11,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
-	"github.com/phillarmonic/lspdev/internal/unidiff"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/unidiff"
 )
 
 // GoldenJSON is how lspdev writes a JSON golden file: indented by two

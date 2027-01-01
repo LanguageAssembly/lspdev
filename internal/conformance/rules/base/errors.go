@@ -3,10 +3,10 @@ package base
 import (
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
 )
 
 // Reserved error code ranges.

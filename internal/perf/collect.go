@@ -6,10 +6,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/process"
-	"github.com/phillarmonic/lspdev/internal/procstats"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/procstats"
 )
 
 // exitWait bounds how long a finished session waits for its server to be

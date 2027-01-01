@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/conftest"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/lifecycle"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/conftest"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/lifecycle"
 )
 
 var early = map[string]any{"textDocument": map[string]any{"uri": conftest.LabURI}, "position": map[string]any{"line": 0, "character": 0}}

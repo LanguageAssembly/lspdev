@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // Doc is a document a session can open: a file name and its first text.

@@ -1,8 +1,8 @@
 package semantic
 
 import (
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // diagnosticsTracker follows the client's didOpen, didChange, and didClose

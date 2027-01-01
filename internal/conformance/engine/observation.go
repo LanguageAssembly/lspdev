@@ -3,7 +3,7 @@ package engine
 import (
 	"fmt"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Observation is one frame as a rule sees it.

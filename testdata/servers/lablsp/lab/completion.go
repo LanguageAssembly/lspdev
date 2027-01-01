@@ -4,8 +4,8 @@ import (
 	"context"
 	json "encoding/json/v2"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 )
 
 // completionData rides in CompletionItem.data so resolve can find the item

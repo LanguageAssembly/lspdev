@@ -5,7 +5,7 @@ package integration
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/lspdevtest"
+	"github.com/LanguageAssembly/lspdev/lspdevtest"
 )
 
 func TestPogLanguageServer(t *testing.T) {

@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
 )
 
 type corpusCase struct {

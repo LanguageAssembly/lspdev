@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // logRule flags every window/logMessage the server sends.

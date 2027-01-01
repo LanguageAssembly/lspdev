@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	goldentree "github.com/phillarmonic/lspdev/internal/golden"
+	goldentree "github.com/LanguageAssembly/lspdev/internal/golden"
 )
 
 // evalAfter compares the whole workspace with the golden tree at dir,

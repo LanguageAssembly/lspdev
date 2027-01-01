@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/render/sarif"
+	"github.com/LanguageAssembly/lspdev/internal/render/sarif"
 )
 
 func TestEmptyLogIsValidShape(t *testing.T) {

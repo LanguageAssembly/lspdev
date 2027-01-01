@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/shape"
+	"github.com/LanguageAssembly/lspdev/internal/shape"
 )
 
 func TestMerge(t *testing.T) {

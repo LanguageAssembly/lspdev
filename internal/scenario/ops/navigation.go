@@ -4,7 +4,7 @@ import (
 	"context"
 	"maps"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // positional are the requests asked about one position with no params

@@ -8,12 +8,12 @@ import (
 	"os"
 	"testing"
 
-	appproxy "github.com/phillarmonic/lspdev/internal/app/proxy"
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/testkit"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	appproxy "github.com/LanguageAssembly/lspdev/internal/app/proxy"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 // labRecording is the recording the converter and replay tests share,

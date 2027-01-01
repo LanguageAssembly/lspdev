@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"encoding/json/jsontext"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 // SampleOptions choose which valid instance Sample builds.

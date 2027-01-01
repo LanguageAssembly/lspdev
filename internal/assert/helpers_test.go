@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/assert"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/fixture"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/assert"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/fixture"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // docs serves fixtures, in UTF-8 to prove the encoding is honoured.

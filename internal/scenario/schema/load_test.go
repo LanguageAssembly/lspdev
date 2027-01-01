@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 func TestValidExamplesLoad(t *testing.T) {

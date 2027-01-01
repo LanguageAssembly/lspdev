@@ -33,7 +33,7 @@ jobs:
           go-version: "1.27"
 
       - name: Install lspdev
-        run: go install github.com/phillarmonic/lspdev/cmd/lspdev@v0.2.1
+        run: go install github.com/LanguageAssembly/lspdev/cmd/lspdev@v0.2.1
 
       - name: Build the server
         run: go build -o bin/my-server ./cmd/my-server
@@ -70,7 +70,7 @@ Until it ships, download and check the archive by hand:
         run: |
           version=0.2.1
           archive=lspdev_${version}_linux_amd64.tar.gz
-          base=https://github.com/phillarmonic/lspdev/releases/download/v${version}
+          base=https://github.com/LanguageAssembly/lspdev/releases/download/v${version}
           curl -fsSLO "$base/$archive" -O "$base/SHA256SUMS"
           sha256sum -c SHA256SUMS --ignore-missing
           tar -xzf "$archive"

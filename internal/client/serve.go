@@ -5,8 +5,8 @@ import (
 	json "encoding/json/v2"
 	"runtime/pprof"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
 )
 
 // handler answers one server-to-client request or notification.

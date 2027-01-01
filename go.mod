@@ -1,4 +1,4 @@
-module github.com/phillarmonic/lspdev
+module github.com/LanguageAssembly/lspdev
 
 go 1.27
 

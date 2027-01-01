@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/assert"
+	"github.com/LanguageAssembly/lspdev/internal/assert"
 )
 
 func TestTextFromHoverShapes(t *testing.T) {

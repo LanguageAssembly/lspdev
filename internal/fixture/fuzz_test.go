@@ -3,7 +3,7 @@ package fixture
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // FuzzParse feeds arbitrary annotated text to Parse. It must never panic,

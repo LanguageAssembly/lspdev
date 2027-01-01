@@ -6,11 +6,11 @@ import (
 	"encoding/json/jsontext"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
-	"github.com/phillarmonic/lspdev/internal/workspace"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/workspace"
 )
 
 // configuration answers each item from Config.Settings: no section means

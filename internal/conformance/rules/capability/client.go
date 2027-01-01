@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // The client-feature rules cite initialize/SHOULD-006: a missing client

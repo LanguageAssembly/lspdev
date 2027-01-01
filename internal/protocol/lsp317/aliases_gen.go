@@ -4,7 +4,7 @@ package lsp317
 
 import (
 	"encoding/json/jsontext"
-	"github.com/phillarmonic/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
 )
 
 // A document selector is the combination of one or many document filters.

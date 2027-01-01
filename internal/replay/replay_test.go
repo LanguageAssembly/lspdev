@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/replay"
-	"github.com/phillarmonic/lspdev/internal/testkit"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/replay"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 func readRecording(t *testing.T) *trace.Recording {

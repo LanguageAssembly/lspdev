@@ -4,10 +4,10 @@ import (
 	"encoding/json/jsontext"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 // hoverRule flags every hover answer, to prove responses are matched to

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/release"
-	"github.com/phillarmonic/lspdev/internal/version"
+	"github.com/LanguageAssembly/lspdev/internal/release"
+	"github.com/LanguageAssembly/lspdev/internal/version"
 )
 
 func main() {

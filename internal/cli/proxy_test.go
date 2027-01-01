@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/cli"
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/testkit"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/cli"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 // TestProxyCommand plays an editor that launched `lspdev proxy` as its

@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	apptest "github.com/phillarmonic/lspdev/internal/app/test"
-	"github.com/phillarmonic/lspdev/internal/fuzz"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/scenario/suitefile"
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	apptest "github.com/LanguageAssembly/lspdev/internal/app/test"
+	"github.com/LanguageAssembly/lspdev/internal/fuzz"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/suitefile"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 var lab = fuzz.GenOptions{Ext: "lab"}

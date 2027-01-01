@@ -4,8 +4,8 @@ import (
 	"context"
 	json "encoding/json/v2"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
-	"github.com/phillarmonic/lspdev/internal/snapshot"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/snapshot"
 )
 
 func init() { register("snapshot", snapshotOp) }

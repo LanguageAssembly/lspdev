@@ -48,7 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Release-ready README with a reproducible failing check, the numbers behind it, a comparison table, and limitations.
 - Documentation for installation, the first-check tutorial, GitHub Actions, and AI agents, which were placeholders, plus a comparison page and an FAQ.
 - `xdrun pack` cross-compiles checksummed archives for Linux, macOS, and Windows on amd64 and arm64 into `dist/`, with a `SHA256SUMS` file in GNU format. It stamps version, commit, and build time by ldflags, then unpacks the host archive and asserts the stamped commit and `build_time_policy` before finishing. A tag-triggered release workflow re-runs `xdrun ci` and publishes the archives with the changelog section as release notes.
-- The scenario suite JSON Schema is published at [schemas/suite.v1.json](https://phillarmonic.github.io/lspdev/schemas/suite.v1.json) so an editor validates a suite as it is typed. A test fails when the site copy differs from the embedded schema or when `$id` stops naming that URL.
+- The scenario suite JSON Schema is published at [schemas/suite.v1.json](https://languageassembly.github.io/lspdev/schemas/suite.v1.json) so an editor validates a suite as it is typed. A test fails when the site copy differs from the embedded schema or when `$id` stops naming that URL.
 - `xdrun prepare-release` cuts a release from the changelog: it refuses a version that is not newer than the latest tag, promotes `Unreleased` into a dated section, aligns the version in every file, and runs `xdrun ci`. `xdrun release-notes` turns the promoted section into the GitHub release body, so the release page describes the change instead of listing pull request titles.
 
 ### Fixed
@@ -59,7 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Waiting for push diagnostics now settles when the server publishes without a `version`.
 - File URIs with Windows drive letters (including an encoded `c%3A`), UNC shares, spaces, and non-ASCII names now round-trip on every platform, and location assertions treat drive-letter case and encoding as equal.
 
-[Unreleased]: https://github.com/phillarmonic/lspdev/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/phillarmonic/lspdev/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/phillarmonic/lspdev/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/phillarmonic/lspdev/releases/tag/v0.1.0
+[Unreleased]: https://github.com/LanguageAssembly/lspdev/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/LanguageAssembly/lspdev/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/LanguageAssembly/lspdev/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/LanguageAssembly/lspdev/releases/tag/v0.1.0

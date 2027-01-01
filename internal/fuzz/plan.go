@@ -1,7 +1,7 @@
 package fuzz
 
 import (
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // message is one thing a session sends for an operation.

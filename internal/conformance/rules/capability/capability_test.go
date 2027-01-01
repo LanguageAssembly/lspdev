@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/clientprofile"
-	"github.com/phillarmonic/lspdev/internal/conformance/conftest"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/capability"
+	"github.com/LanguageAssembly/lspdev/internal/clientprofile"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/conftest"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/capability"
 )
 
 var (

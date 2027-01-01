@@ -8,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/spec"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/spec"
 )
 
 // Levels group keywords the way severities do.

@@ -10,14 +10,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/diagstore"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
-	"github.com/phillarmonic/lspdev/internal/unidiff"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/diagstore"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/unidiff"
 )
 
 // settleCap bounds the wait for diagnostics before asking for actions. A

@@ -7,8 +7,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
 )
 
 // UnchangedError reports an "unchanged" pull result for a document whose

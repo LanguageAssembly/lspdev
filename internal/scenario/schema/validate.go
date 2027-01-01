@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/clientprofile"
+	"github.com/LanguageAssembly/lspdev/internal/clientprofile"
 )
 
 // SpecVersions are the LSP versions a suite may name, besides "all".

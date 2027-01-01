@@ -7,7 +7,7 @@ import (
 	"os"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Baseline is the covered requirement IDs of each version, as committed.

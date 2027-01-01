@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/clientprofile"
-	"github.com/phillarmonic/lspdev/internal/config"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/clientprofile"
+	"github.com/LanguageAssembly/lspdev/internal/config"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/render"
 )
 
 // DefaultTimeout bounds a command that talks to a server when neither a

@@ -10,10 +10,10 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/probe"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/probe"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // Env is what an adapter needs from the running case.

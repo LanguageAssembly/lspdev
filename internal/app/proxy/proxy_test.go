@@ -10,14 +10,14 @@ import (
 	"strings"
 	"testing"
 
-	appproxy "github.com/phillarmonic/lspdev/internal/app/proxy"
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/proxy"
-	"github.com/phillarmonic/lspdev/internal/testkit"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	appproxy "github.com/LanguageAssembly/lspdev/internal/app/proxy"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/proxy"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 const (

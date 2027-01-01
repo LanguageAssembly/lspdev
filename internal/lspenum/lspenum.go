@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 type entry struct {

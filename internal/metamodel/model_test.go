@@ -3,7 +3,7 @@ package metamodel
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
 )
 
 func TestLoadEveryVersion(t *testing.T) {

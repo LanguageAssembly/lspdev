@@ -5,8 +5,8 @@ import (
 	"flag"
 	"io"
 
-	"github.com/phillarmonic/lspdev/internal/app/inspect"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/app/inspect"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 func init() {

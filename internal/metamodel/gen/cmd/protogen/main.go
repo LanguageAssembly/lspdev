@@ -11,8 +11,8 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
-	"github.com/phillarmonic/lspdev/internal/metamodel/gen"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/gen"
 )
 
 func main() {

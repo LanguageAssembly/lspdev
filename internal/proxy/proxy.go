@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/transport"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/transport"
 )
 
 // DefaultExitGrace is how long the server gets to exit by itself after

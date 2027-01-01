@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/transport"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/transport"
 )
 
 // syncBuffer is a bytes.Buffer safe for a writer and a reader.

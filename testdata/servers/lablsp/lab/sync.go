@@ -3,9 +3,9 @@ package lab
 import (
 	"context"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 )
 
 func (s *server) didOpen(ctx context.Context, m *jsonrpc.Message) (any, error) {

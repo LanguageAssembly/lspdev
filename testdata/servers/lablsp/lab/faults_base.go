@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Base protocol faults. Most of them break the response to one

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // TestRangeFromAnEarlierTextIsNotAViolation replays a race lspdev fuzz

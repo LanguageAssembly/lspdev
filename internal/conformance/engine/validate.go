@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/spec"
+	"github.com/LanguageAssembly/lspdev/internal/spec"
 )
 
 // Validate checks a rule's citation against the requirement catalogs:

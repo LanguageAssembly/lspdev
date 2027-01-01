@@ -18,9 +18,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/coverage"
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/coverage"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 // evidence is what the rule family sources and tests say about each rule.

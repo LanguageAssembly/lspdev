@@ -4,10 +4,10 @@ import (
 	"context"
 	"encoding/json/jsontext"
 
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/probe"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/probe"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // The methods below make a caseRun the ops package's Env.

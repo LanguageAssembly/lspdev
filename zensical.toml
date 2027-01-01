@@ -1,9 +1,9 @@
 [project]
 site_name = "lspdev"
 site_description = "Test a language server against the LSP 3.17 and 3.18 specifications: conformance checks, hover, diagnostics, and autofix scenarios from the command line or go test."
-site_url = "https://phillarmonic.github.io/lspdev/"
-repo_url = "https://github.com/phillarmonic/lspdev"
-repo_name = "phillarmonic/lspdev"
+site_url = "https://languageassembly.github.io/lspdev/"
+repo_url = "https://github.com/LanguageAssembly/lspdev"
+repo_name = "LanguageAssembly/lspdev"
 copyright = "Copyright &copy; 2026 Phillarmonic Software"
 extra_css = [
   "stylesheets/phillarmonic.css",

@@ -11,12 +11,12 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/diagstore"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
-	"github.com/phillarmonic/lspdev/internal/transport"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/diagstore"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/transport"
 )
 
 // scripted is an in-process server for timing tests. After didOpen it

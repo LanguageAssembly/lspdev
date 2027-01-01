@@ -5,9 +5,9 @@ import (
 	"flag"
 	"fmt"
 
-	appsnap "github.com/phillarmonic/lspdev/internal/app/snapshot"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/snapshot"
+	appsnap "github.com/LanguageAssembly/lspdev/internal/app/snapshot"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/snapshot"
 )
 
 func init() {

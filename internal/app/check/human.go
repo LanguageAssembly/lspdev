@@ -7,7 +7,7 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/phillarmonic/lspdev/internal/probe"
+	"github.com/LanguageAssembly/lspdev/internal/probe"
 )
 
 // Human writes each cell's capability summary, code actions, and

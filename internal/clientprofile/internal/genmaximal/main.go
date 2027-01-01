@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/phillarmonic/lspdev/internal/clientprofile"
+	"github.com/LanguageAssembly/lspdev/internal/clientprofile"
 )
 
 func main() {

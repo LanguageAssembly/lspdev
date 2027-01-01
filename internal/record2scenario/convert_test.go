@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	apptest "github.com/phillarmonic/lspdev/internal/app/test"
-	"github.com/phillarmonic/lspdev/internal/record2scenario"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
-	"github.com/phillarmonic/lspdev/internal/testkit"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	apptest "github.com/LanguageAssembly/lspdev/internal/app/test"
+	"github.com/LanguageAssembly/lspdev/internal/record2scenario"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 func readRecording(t *testing.T) *trace.Recording {

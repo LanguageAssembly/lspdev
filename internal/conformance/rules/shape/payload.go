@@ -1,8 +1,8 @@
 package shape
 
 import (
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/shape"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/shape"
 )
 
 // params: a request's or notification's params match the metaModel type.

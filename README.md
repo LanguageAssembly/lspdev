@@ -6,7 +6,7 @@ over stdio or TCP and checks every message against the official LSP 3.17 or
 3.18 metaModel. Unlike editor smoke tests or a hand-rolled JSON-RPC client,
 every violation it reports names the spec section it breaks.
 
-Documentation: [phillarmonic.github.io/lspdev](https://phillarmonic.github.io/lspdev/)
+Documentation: [languageassembly.github.io/lspdev](https://languageassembly.github.io/lspdev/)
 
 ## See it fail
 
@@ -30,7 +30,7 @@ $ echo $?
 
 The same fix is offered in both workspace files, so one fault produces three
 violations across two rules. The lab server ships in this repository with 49
-named faults, one per rule it breaks, so you can reproduce this transcript from a checkout. The [first check tutorial](https://phillarmonic.github.io/lspdev/tutorials/first-check/) walks through it.
+named faults, one per rule it breaks, so you can reproduce this transcript from a checkout. The [first check tutorial](https://languageassembly.github.io/lspdev/tutorials/first-check/) walks through it.
 
 ## Install
 
@@ -38,12 +38,12 @@ lspdev is one binary for Linux, macOS, and Windows. It needs Go 1.27
 to build.
 
 ```bash
-go install github.com/phillarmonic/lspdev/cmd/lspdev@latest
+go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest
 lspdev version
 ```
 
 From a checkout, `xdrun install` does the same. Other options are on the
-[installation page](https://phillarmonic.github.io/lspdev/reference/installation/).
+[installation page](https://languageassembly.github.io/lspdev/reference/installation/).
 
 ## What the numbers are
 
@@ -69,7 +69,7 @@ From a checkout, `xdrun install` does the same. Other options are on the
 | `inspect`, `request`, `hover`, `diagnostics`, `actions` | One-shot probes for when you are debugging by hand                                                                                                              |
 
 Go servers can run the same suites and checks from `go test` through the
-[`lspdevtest`](https://phillarmonic.github.io/lspdev/reference/lspdevtest/) package, in process or against a
+[`lspdevtest`](https://languageassembly.github.io/lspdev/reference/lspdevtest/) package, in process or against a
 binary.
 
 ```mermaid
@@ -92,7 +92,7 @@ flowchart LR
 | Tests written in a general-purpose language   | Go only, through `lspdevtest` | Yes, Python and pytest        | No                   | Yes                         |
 | Shows how the result renders in a real editor | No                            | No                            | Yes                  | No                          |
 
-The [comparison page](https://phillarmonic.github.io/lspdev/compare/) covers each alternative and when to
+The [comparison page](https://languageassembly.github.io/lspdev/compare/) covers each alternative and when to
 pick it instead.
 
 ## For CI and coding agents
@@ -103,8 +103,8 @@ assertion, 40 for an interface change, 50 for a blown budget, 60 for an
 indeterminate result. `--format json` prints one deterministic envelope per
 command. The conventions match [mcpdev](https://github.com/phillarmonic/mcpdev),
 its sibling for Model Context Protocol servers. See
-[GitHub Actions](https://phillarmonic.github.io/lspdev/guides/github-actions/) and
-[AI agents](https://phillarmonic.github.io/lspdev/guides/ai-agents/).
+[GitHub Actions](https://languageassembly.github.io/lspdev/guides/github-actions/) and
+[AI agents](https://languageassembly.github.io/lspdev/guides/ai-agents/).
 
 ## What it does not do
 
@@ -113,31 +113,31 @@ its sibling for Model Context Protocol servers. See
 - It speaks stdio and TCP. Named pipes and Node IPC are out of scope (for now).
 - It does not check every requirement yet: 11 of 50 MUSTs and 5 of 162 SHOULDs
   in 3.17 are tied to a rule today. The shape rules validate every message
-  against the metaModel on top of that. [Spec coverage](https://phillarmonic.github.io/lspdev/reference/spec-coverage/)
+  against the metaModel on top of that. [Spec coverage](https://languageassembly.github.io/lspdev/reference/spec-coverage/)
   lists exactly what is and is not checked.
 
-More in the [FAQ](https://phillarmonic.github.io/lspdev/faq/).
+More in the [FAQ](https://languageassembly.github.io/lspdev/faq/).
 
 ## Documentation
 
 | Topic                           | Page                                                                                     |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| Install and `version`           | [Installation](https://phillarmonic.github.io/lspdev/reference/installation/)            |
-| Your first check                | [Tutorial](https://phillarmonic.github.io/lspdev/tutorials/first-check/)                 |
-| Zero-authoring conformance      | [Check](https://phillarmonic.github.io/lspdev/guides/check/)                             |
-| Scenario suites                 | [Declarative tests](https://phillarmonic.github.io/lspdev/guides/testing/)               |
-| Autofixes and rename            | [Autofixes](https://phillarmonic.github.io/lspdev/guides/autofixes/)                     |
-| Testing from Go                 | [`lspdevtest`](https://phillarmonic.github.io/lspdev/reference/lspdevtest/)              |
-| Proxy, record, and replay       | [Recordings](https://phillarmonic.github.io/lspdev/guides/recordings/)                   |
-| Interface snapshots             | [Snapshots and diffs](https://phillarmonic.github.io/lspdev/guides/snapshots-and-diffs/) |
-| Performance budgets             | [Bench](https://phillarmonic.github.io/lspdev/guides/bench/)                             |
-| Watch and rebuild               | [Watch](https://phillarmonic.github.io/lspdev/guides/watch/)                             |
-| Commands, output, exit classes  | [CLI reference](https://phillarmonic.github.io/lspdev/reference/cli/)                    |
-| Every rule                      | [Conformance rules](https://phillarmonic.github.io/lspdev/reference/conformance-rules/)  |
-| Versions, transports, platforms | [Compatibility](https://phillarmonic.github.io/lspdev/reference/compatibility/)          |
-| GitHub Actions                  | [GitHub Actions](https://phillarmonic.github.io/lspdev/guides/github-actions/)           |
-| AI agents and the skill         | [AI agents](https://phillarmonic.github.io/lspdev/guides/ai-agents/)                     |
-| When something goes wrong       | [Troubleshooting](https://phillarmonic.github.io/lspdev/guides/troubleshooting/)         |
+| Install and `version`           | [Installation](https://languageassembly.github.io/lspdev/reference/installation/)            |
+| Your first check                | [Tutorial](https://languageassembly.github.io/lspdev/tutorials/first-check/)                 |
+| Zero-authoring conformance      | [Check](https://languageassembly.github.io/lspdev/guides/check/)                             |
+| Scenario suites                 | [Declarative tests](https://languageassembly.github.io/lspdev/guides/testing/)               |
+| Autofixes and rename            | [Autofixes](https://languageassembly.github.io/lspdev/guides/autofixes/)                     |
+| Testing from Go                 | [`lspdevtest`](https://languageassembly.github.io/lspdev/reference/lspdevtest/)              |
+| Proxy, record, and replay       | [Recordings](https://languageassembly.github.io/lspdev/guides/recordings/)                   |
+| Interface snapshots             | [Snapshots and diffs](https://languageassembly.github.io/lspdev/guides/snapshots-and-diffs/) |
+| Performance budgets             | [Bench](https://languageassembly.github.io/lspdev/guides/bench/)                             |
+| Watch and rebuild               | [Watch](https://languageassembly.github.io/lspdev/guides/watch/)                             |
+| Commands, output, exit classes  | [CLI reference](https://languageassembly.github.io/lspdev/reference/cli/)                    |
+| Every rule                      | [Conformance rules](https://languageassembly.github.io/lspdev/reference/conformance-rules/)  |
+| Versions, transports, platforms | [Compatibility](https://languageassembly.github.io/lspdev/reference/compatibility/)          |
+| GitHub Actions                  | [GitHub Actions](https://languageassembly.github.io/lspdev/guides/github-actions/)           |
+| AI agents and the skill         | [AI agents](https://languageassembly.github.io/lspdev/guides/ai-agents/)                     |
+| When something goes wrong       | [Troubleshooting](https://languageassembly.github.io/lspdev/guides/troubleshooting/)         |
 
 ## Development
 
@@ -150,7 +150,7 @@ xdrun ci
 
 `xdrun ci` is the required gate: vet, lint, tests, spec coverage baseline,
 build, security, and a strict documentation build. Changes are recorded in
-[CHANGELOG.md](CHANGELOG.md), and [Contributing](https://phillarmonic.github.io/lspdev/contributing/)
+[CHANGELOG.md](CHANGELOG.md), and [Contributing](https://languageassembly.github.io/lspdev/contributing/)
 covers the architecture and how to add a rule.
 
 ## License

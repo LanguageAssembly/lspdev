@@ -7,14 +7,14 @@ import (
 	"path"
 	"sync"
 
-	"github.com/phillarmonic/lspdev/internal/clientprofile"
-	"github.com/phillarmonic/lspdev/internal/diagstore"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
-	"github.com/phillarmonic/lspdev/internal/transport"
-	"github.com/phillarmonic/lspdev/internal/workspace"
+	"github.com/LanguageAssembly/lspdev/internal/clientprofile"
+	"github.com/LanguageAssembly/lspdev/internal/diagstore"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/transport"
+	"github.com/LanguageAssembly/lspdev/internal/workspace"
 )
 
 // Client is one LSP session over a transport link.

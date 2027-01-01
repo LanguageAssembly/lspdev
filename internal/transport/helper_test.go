@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/process"
 )
 
 // helperEnv selects a server behaviour when the test binary re-executes

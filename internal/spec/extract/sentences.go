@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/spec"
+	"github.com/LanguageAssembly/lspdev/internal/spec"
 )
 
 // sentenceEndRE finds a sentence boundary: terminal punctuation, whitespace,

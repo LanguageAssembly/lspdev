@@ -10,9 +10,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/record2scenario"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/record2scenario"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 func init() {

@@ -12,7 +12,7 @@ import (
 	"regexp"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // Sample is a position probes ask about, and why it was picked.

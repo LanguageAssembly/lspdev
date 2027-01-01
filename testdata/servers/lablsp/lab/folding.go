@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 )
 
 // foldingRange folds every run of two or more consecutive let lines.

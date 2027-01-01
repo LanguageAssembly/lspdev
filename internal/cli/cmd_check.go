@@ -7,13 +7,13 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/app/check"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all" // register every rule family
-	"github.com/phillarmonic/lspdev/internal/diagstore"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/render"
-	"github.com/phillarmonic/lspdev/internal/version"
+	"github.com/LanguageAssembly/lspdev/internal/app/check"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all" // register every rule family
+	"github.com/LanguageAssembly/lspdev/internal/diagstore"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/version"
 )
 
 // checkTimeout bounds a whole check when nothing else does: it sends far

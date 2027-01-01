@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/shape"
+	"github.com/LanguageAssembly/lspdev/internal/shape"
 )
 
 // InvalidError reports capabilities that do not fit ClientCapabilities

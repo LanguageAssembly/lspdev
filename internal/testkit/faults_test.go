@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/metamodel"
-	"github.com/phillarmonic/lspdev/internal/shape"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/shape"
 )
 
 // These tests show each registered fault really changes behaviour, and

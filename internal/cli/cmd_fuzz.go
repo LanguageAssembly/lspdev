@@ -14,11 +14,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/fuzz"
-	"github.com/phillarmonic/lspdev/internal/render"
-	"github.com/phillarmonic/lspdev/internal/scenario/suitefile"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/fuzz"
+	"github.com/LanguageAssembly/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/suitefile"
 )
 
 func init() {

@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 var both = []string{"3.17", "3.18"}

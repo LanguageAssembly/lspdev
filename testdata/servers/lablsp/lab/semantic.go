@@ -3,8 +3,8 @@ package lab
 import (
 	"context"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 )
 
 // semanticTokens encodes every token in the relative five-integer form,

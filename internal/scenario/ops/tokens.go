@@ -3,8 +3,8 @@ package ops
 import (
 	"sync"
 
-	"github.com/phillarmonic/lspdev/internal/client"
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 // streamOptions reads from the metaModel which progress tokens a

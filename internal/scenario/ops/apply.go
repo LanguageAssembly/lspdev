@@ -6,9 +6,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
-	"github.com/phillarmonic/lspdev/internal/workspace"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/workspace"
 )
 
 // applyAction does what an editor does when the user picks a code

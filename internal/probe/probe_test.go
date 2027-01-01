@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/probe"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/probe"
 )
 
 func positions(ss []probe.Sample) []document.Position {

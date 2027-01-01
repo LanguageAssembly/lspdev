@@ -5,8 +5,8 @@ import (
 	json "encoding/json/v2"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 )
 
 // Names the lab uses in the server-to-client requests it sends after

@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"encoding/json/jsontext"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // FromEvent turns a tap event into an entry. local is the side the

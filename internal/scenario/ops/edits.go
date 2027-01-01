@@ -4,7 +4,7 @@ import (
 	"context"
 	json "encoding/json/v2"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 func init() {

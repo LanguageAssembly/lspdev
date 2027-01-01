@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // values are the names ${...} can reference: variables, secrets as

@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/diagstore"
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/fixture"
-	feature "github.com/phillarmonic/lspdev/internal/scenario/ops"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/diagstore"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/fixture"
+	feature "github.com/LanguageAssembly/lspdev/internal/scenario/ops"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // output is what an operation hands to the step's captures and

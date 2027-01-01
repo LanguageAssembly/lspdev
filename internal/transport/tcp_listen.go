@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/process"
 )
 
 // PortPlaceholder is replaced in server argv by the port lspdev listens on.

@@ -7,7 +7,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/phillarmonic/lspdev/testdata/servers/lablsp/lab"
+	"github.com/LanguageAssembly/lspdev/testdata/servers/lablsp/lab"
 )
 
 func main() {

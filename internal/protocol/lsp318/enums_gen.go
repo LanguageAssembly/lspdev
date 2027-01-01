@@ -4,7 +4,7 @@ package lsp318
 
 import (
 	"encoding/json/jsontext"
-	"github.com/phillarmonic/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
 	"slices"
 )
 

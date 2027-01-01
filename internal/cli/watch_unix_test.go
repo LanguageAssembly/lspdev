@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/cli"
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/cli"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 // TestCtrlCLeavesNoProcesses stops watch once while a build runs and once

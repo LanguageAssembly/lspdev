@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	appcheck "github.com/phillarmonic/lspdev/internal/app/check"
-	"github.com/phillarmonic/lspdev/internal/buildrun"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/watch"
+	appcheck "github.com/LanguageAssembly/lspdev/internal/app/check"
+	"github.com/LanguageAssembly/lspdev/internal/buildrun"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/watch"
 )
 
 // Ports are what one cycle runs. A nil port is skipped.

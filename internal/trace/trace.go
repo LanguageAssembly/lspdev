@@ -10,7 +10,7 @@ import (
 	"encoding/json/jsontext"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Format names the file format in every header.

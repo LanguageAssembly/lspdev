@@ -1,6 +1,6 @@
 package lab
 
-import "github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+import "github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 
 // Interface faults: not protocol mistakes, but a build whose advertised
 // interface changed, for snapshot and diff to catch.

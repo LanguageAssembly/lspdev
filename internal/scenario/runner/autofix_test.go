@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/golden"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/golden"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 const autofixDir = "testdata/scenarios/autofix"

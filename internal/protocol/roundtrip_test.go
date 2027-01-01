@@ -9,9 +9,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
 )
 
 var tables = map[string]*protocol.MethodTable{

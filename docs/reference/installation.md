@@ -11,7 +11,7 @@ test.
 ## With go install
 
 ```bash
-go install github.com/phillarmonic/lspdev/cmd/lspdev@latest
+go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest
 lspdev version
 ```
 
@@ -21,7 +21,7 @@ Pin a version in CI instead of `@latest`, for example
 ## From a checkout
 
 ```bash
-git clone https://github.com/phillarmonic/lspdev
+git clone https://github.com/LanguageAssembly/lspdev
 cd lspdev
 xdrun install        # go install ./cmd/lspdev
 ```

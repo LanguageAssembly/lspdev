@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/phillarmonic/lspdev/internal/version"
+	"github.com/LanguageAssembly/lspdev/internal/version"
 )
 
 // VersionJSON writes the version envelope.

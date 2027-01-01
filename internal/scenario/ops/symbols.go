@@ -4,7 +4,7 @@ import (
 	"context"
 	"maps"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // documentRequests are asked about a whole document, with no params

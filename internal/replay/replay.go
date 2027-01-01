@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonpath"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/trace"
-	"github.com/phillarmonic/lspdev/internal/transport"
+	"github.com/LanguageAssembly/lspdev/internal/jsonpath"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
+	"github.com/LanguageAssembly/lspdev/internal/transport"
 )
 
 // DefaultRequestTimeout bounds each request when Options leaves it out.

@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/conftest"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/shape"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/conftest"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/shape"
 )
 
 func TestFullCleanSessionHasNoShapeViolation(t *testing.T) {

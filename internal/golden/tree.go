@@ -10,7 +10,7 @@ import (
 	"path"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/unidiff"
+	"github.com/LanguageAssembly/lspdev/internal/unidiff"
 )
 
 // Change is how one file of the workspace differs from the golden tree.

@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/lspdevtest"
+	"github.com/LanguageAssembly/lspdev/lspdevtest"
 )
 
 // checkout returns the directory named by env, or def when env is unset,

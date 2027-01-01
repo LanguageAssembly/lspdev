@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Slow faults answer correctly, only late, so lspdev bench can be shown

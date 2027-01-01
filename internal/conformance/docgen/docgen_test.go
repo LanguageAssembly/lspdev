@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/docgen"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/docgen"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all"
 )
 
 var update = flag.Bool("update", false, "rewrite docs/reference/conformance-rules.md from the registry")

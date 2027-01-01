@@ -5,7 +5,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Run parses argv (including the program name), executes one command, and

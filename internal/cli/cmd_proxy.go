@@ -10,11 +10,11 @@ import (
 	"slices"
 	"syscall"
 
-	appproxy "github.com/phillarmonic/lspdev/internal/app/proxy"
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/config"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/proxy"
+	appproxy "github.com/LanguageAssembly/lspdev/internal/app/proxy"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/config"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/proxy"
 )
 
 func init() {

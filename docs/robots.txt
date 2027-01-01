@@ -13,4 +13,4 @@ Allow: /
 User-Agent: PerplexityBot
 Allow: /
 
-Sitemap: https://phillarmonic.github.io/lspdev/sitemap.xml
+Sitemap: https://languageassembly.github.io/lspdev/sitemap.xml

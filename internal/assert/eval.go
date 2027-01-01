@@ -12,9 +12,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/jsonpath"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/jsonpath"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // Eval runs one assertion. The suite was validated at load, so a matcher

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
 )
 
 // All selects every profile or every spec version in Matrix.

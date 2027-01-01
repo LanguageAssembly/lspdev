@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	apptest "github.com/phillarmonic/lspdev/internal/app/test"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all" // register every rule family
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	apptest "github.com/LanguageAssembly/lspdev/internal/app/test"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all" // register every rule family
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 func scenarios(parts ...string) string {

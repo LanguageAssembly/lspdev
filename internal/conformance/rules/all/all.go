@@ -6,9 +6,9 @@ package all
 
 import (
 	// Rule families register themselves from init.
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/base"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/capability"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/lifecycle"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/semantic"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/shape"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/base"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/capability"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/lifecycle"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/semantic"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/shape"
 )

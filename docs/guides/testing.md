@@ -17,7 +17,7 @@ defined. The suite gives it a document with one such name, waits for
 the diagnostics, and checks them:
 
 ```yaml title="suites/diagnostics.yaml"
-# yaml-language-server: $schema=https://phillarmonic.github.io/lspdev/schemas/suite.v1.json
+# yaml-language-server: $schema=https://languageassembly.github.io/lspdev/schemas/suite.v1.json
 schema_version: 1
 name: diagnostics
 target:

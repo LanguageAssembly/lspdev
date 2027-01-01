@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/snapshot"
+	"github.com/LanguageAssembly/lspdev/internal/snapshot"
 )
 
 // Options tune a comparison.

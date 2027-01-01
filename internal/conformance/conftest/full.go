@@ -6,8 +6,8 @@ import (
 	json "encoding/json/v2"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // FullURI is the document Full opens: a definition, a use, an undefined

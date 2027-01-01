@@ -7,7 +7,7 @@ package engine
 import (
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/spec"
+	"github.com/LanguageAssembly/lspdev/internal/spec"
 )
 
 // Severity is how a violation is reported, derived from the spec wording.

@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
-	"github.com/phillarmonic/lspdev/internal/shape"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
+	"github.com/LanguageAssembly/lspdev/internal/shape"
 )
 
 // TestProfilesValidate checks every profile, trimmed to every spec

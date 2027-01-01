@@ -12,7 +12,7 @@ var imports = []struct{ qualifier, path string }{
 	{"jsontext.", `"encoding/json/jsontext"`},
 	{"reflect.", `"reflect"`},
 	{"slices.", `"slices"`},
-	{"protocol.", `"github.com/phillarmonic/lspdev/internal/protocol"`},
+	{"protocol.", `"github.com/LanguageAssembly/lspdev/internal/protocol"`},
 }
 
 // finish adds the generated-code header, package clause, and imports, then

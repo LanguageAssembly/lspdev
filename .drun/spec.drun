@@ -19,10 +19,10 @@ project "lspdev" version "0.2.1":
 			github:
 				lspdev:
 					default: https
-					https: "https://github.com/phillarmonic/lspdev.git"
-					ssh: "git@github.com:phillarmonic/lspdev.git"
+					https: "https://github.com/LanguageAssembly/lspdev.git"
+					ssh: "git@github.com:LanguageAssembly/lspdev.git"
 					cli:
-						repository: "phillarmonic/lspdev"
+						repository: "LanguageAssembly/lspdev"
 						host: "github.com"
 
 task "default" means "Show available project automation":
@@ -91,7 +91,7 @@ task "prepare-release" means "Prepare and verify a developer-selected release ve
 	# The lock's project entry is bumped in place: `uv lock` also prunes an
 	# unrelated platform wheel, which is churn a release commit should not carry.
 	update match "name = \x22lspdev\x22\nversion = \x22(?P<value>[^\x22]+)\x22" in "uv.lock" to "{$release_version}" or fail
-	update match "(?m)^        run: go install github\.com/phillarmonic/lspdev/cmd/lspdev@v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
+	update match "(?m)^        run: go install github\.com/LanguageAssembly/lspdev/cmd/lspdev@v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
 	update match "(?m)^Replace .v(?P<value>[0-9]+\.[0-9]+\.[0-9]+). with the version you tested against\. Pinning means a new$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
 	update match "(?m)^          version=(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
 	update match "(?m)^`@v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)`, so a new release never changes a passing build\.$" in "docs/reference/installation.md" to "{$release_version}" or fail

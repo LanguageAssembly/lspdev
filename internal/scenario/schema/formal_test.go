@@ -166,7 +166,7 @@ func TestPublishedSchemaIsTheEmbeddedOne(t *testing.T) {
 		t.Fatal("docs/schemas/suite.v1.json differs from internal/scenario/schema/suite.v1.json; copy it over")
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(FormalJSON, &doc); err != nil || doc["$id"] != "https://phillarmonic.github.io/lspdev/schemas/suite.v1.json" {
+	if err := json.Unmarshal(FormalJSON, &doc); err != nil || doc["$id"] != "https://languageassembly.github.io/lspdev/schemas/suite.v1.json" {
 		t.Fatalf("$id %v: %v", doc["$id"], err)
 	}
 }

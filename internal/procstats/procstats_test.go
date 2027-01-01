@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/procstats"
+	"github.com/LanguageAssembly/lspdev/internal/procstats"
 )
 
 const allocate = 64 << 20

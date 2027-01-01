@@ -5,10 +5,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all"
-	"github.com/phillarmonic/lspdev/internal/coverage"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all"
+	"github.com/LanguageAssembly/lspdev/internal/coverage"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 const baselinePath = "../../testdata/coverage/baseline.json"

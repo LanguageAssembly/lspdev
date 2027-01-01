@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
 )
 
 func TestValidate(t *testing.T) {

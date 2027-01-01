@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/clientprofile"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/clientprofile"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Find walks up from dir and returns the first lspdev.toml or

@@ -15,7 +15,7 @@ lspdev reports names the spec section it breaks and a severity taken from the
 spec's own MUST, SHOULD, and MAY wording.
 
 ```bash
-go install github.com/phillarmonic/lspdev/cmd/lspdev@latest
+go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest
 lspdev check --workspace . -- gopls serve
 ```
 

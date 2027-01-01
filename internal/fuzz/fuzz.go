@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
 )
 
 // Defaults for the zero Options.

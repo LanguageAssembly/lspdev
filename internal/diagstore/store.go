@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
 )
 
 // Source says how an entry's diagnostics last arrived.

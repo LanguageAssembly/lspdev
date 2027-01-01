@@ -10,9 +10,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/assert"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/assert"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Status is how a case or step ended.

@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // location is a navigation target: a Location, or a LocationLink with

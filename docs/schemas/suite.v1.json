@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://phillarmonic.github.io/lspdev/schemas/suite.v1.json",
+  "$id": "https://languageassembly.github.io/lspdev/schemas/suite.v1.json",
   "title": "lspdev scenario suite",
   "description": "A YAML or JSON file of cases that drive a language server and assert on its answers. Schema version 1.",
   "type": "object",

@@ -4,7 +4,7 @@
 // either side.
 package base
 
-import "github.com/phillarmonic/lspdev/internal/conformance/engine"
+import "github.com/LanguageAssembly/lspdev/internal/conformance/engine"
 
 var both = []string{"3.17", "3.18"}
 

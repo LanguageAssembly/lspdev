@@ -6,9 +6,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/lspenum"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/lspenum"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // diagnosticList reads diagnostics from what a diagnostics step returns:

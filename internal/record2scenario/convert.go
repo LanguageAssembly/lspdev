@@ -13,10 +13,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/jsonpath"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/scenario/suitefile"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	"github.com/LanguageAssembly/lspdev/internal/jsonpath"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/suitefile"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 // SuiteFile is the suite's name inside the output directory, and

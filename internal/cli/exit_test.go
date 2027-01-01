@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/cli"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/cli"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/render"
 )
 
 // probeErrors maps a class name to the error the test-only probe command

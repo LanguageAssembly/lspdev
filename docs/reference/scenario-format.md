@@ -86,7 +86,7 @@ lspdev publishes the format as a JSON Schema, draft 2020-12, at
 it for completion and checking as you type:
 
 ```yaml
-# yaml-language-server: $schema=https://phillarmonic.github.io/lspdev/schemas/suite.v1.json
+# yaml-language-server: $schema=https://languageassembly.github.io/lspdev/schemas/suite.v1.json
 schema_version: 1
 ```
 

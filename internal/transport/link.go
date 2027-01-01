@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/process"
 )
 
 // Mode names a transport in reports and diagnostics.

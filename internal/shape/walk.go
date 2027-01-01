@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 // lspAny is the alias every JSON value satisfies.

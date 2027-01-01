@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Versions are the LSP versions rules can be judged against.

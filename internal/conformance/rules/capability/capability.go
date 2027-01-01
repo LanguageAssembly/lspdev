@@ -9,8 +9,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 var both = []string{"3.17", "3.18"}

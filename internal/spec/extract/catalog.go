@@ -8,7 +8,7 @@ import (
 	"io/fs"
 	"path"
 
-	"github.com/phillarmonic/lspdev/internal/spec"
+	"github.com/LanguageAssembly/lspdev/internal/spec"
 )
 
 // Options describe one catalog build.

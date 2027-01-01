@@ -1,9 +1,9 @@
 package cli
 
 import (
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/render"
-	"github.com/phillarmonic/lspdev/internal/version"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/version"
 )
 
 func init() {

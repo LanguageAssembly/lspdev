@@ -10,7 +10,7 @@ and the [check](cli/check.md) probe battery from `go test`, and reports
 every case as a subtest.
 
 ```go
-import "github.com/phillarmonic/lspdev/lspdevtest"
+import "github.com/LanguageAssembly/lspdev/lspdevtest"
 ```
 
 [Testing from go test](../guides/go-testing.md) walks through a first

@@ -11,13 +11,13 @@ import (
 	"syscall"
 	"time"
 
-	appcheck "github.com/phillarmonic/lspdev/internal/app/check"
-	apptest "github.com/phillarmonic/lspdev/internal/app/test"
-	appwatch "github.com/phillarmonic/lspdev/internal/app/watch"
-	"github.com/phillarmonic/lspdev/internal/buildrun"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/watch"
+	appcheck "github.com/LanguageAssembly/lspdev/internal/app/check"
+	apptest "github.com/LanguageAssembly/lspdev/internal/app/test"
+	appwatch "github.com/LanguageAssembly/lspdev/internal/app/watch"
+	"github.com/LanguageAssembly/lspdev/internal/buildrun"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/watch"
 )
 
 func init() {

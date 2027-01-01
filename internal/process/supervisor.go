@@ -6,7 +6,7 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Start launches spec.Argv without a shell, in its own process tree.

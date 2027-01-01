@@ -1,8 +1,8 @@
 package session
 
 import (
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/process"
 )
 
 // Monitor watches every session opened from a Target, whichever command

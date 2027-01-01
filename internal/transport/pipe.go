@@ -6,7 +6,7 @@ import (
 	"io"
 	"net"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Serve runs an in-process server on one end of a pipe. It returns when

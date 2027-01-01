@@ -3,7 +3,7 @@ package fixture
 import (
 	"fmt"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Problem names what is wrong with a marker.

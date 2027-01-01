@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // TestEchoConformance runs one conformance check over every transport:

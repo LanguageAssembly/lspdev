@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/testkit"
-	"github.com/phillarmonic/lspdev/lspdevtest"
-	"github.com/phillarmonic/lspdev/testdata/servers/lablsp/lab"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/lspdevtest"
+	"github.com/LanguageAssembly/lspdev/testdata/servers/lablsp/lab"
 )
 
 // labInProcess serves the lab server in the test's own process.

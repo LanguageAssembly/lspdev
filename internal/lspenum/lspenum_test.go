@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/lspenum"
+	"github.com/LanguageAssembly/lspdev/internal/lspenum"
 )
 
 func TestRoundTrip(t *testing.T) {

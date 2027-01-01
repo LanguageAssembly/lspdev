@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // Options configure Parse.

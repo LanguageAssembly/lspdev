@@ -5,7 +5,7 @@
 package snapshot
 
 import (
-	"github.com/phillarmonic/lspdev/internal/version"
+	"github.com/LanguageAssembly/lspdev/internal/version"
 )
 
 // SchemaVersion is the document schema this lspdev writes and reads.

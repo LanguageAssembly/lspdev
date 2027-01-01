@@ -13,9 +13,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
-	"github.com/phillarmonic/lspdev/internal/spec"
-	"github.com/phillarmonic/lspdev/internal/spec/extract"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
+	"github.com/LanguageAssembly/lspdev/internal/spec"
+	"github.com/LanguageAssembly/lspdev/internal/spec/extract"
 )
 
 func main() {

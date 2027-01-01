@@ -30,7 +30,7 @@ func TestEmbeddedSchemaIsValidJSON(t *testing.T) {
 	if err := json.Unmarshal(FormalJSON, &doc); err != nil {
 		t.Fatal(err)
 	}
-	const want = "https://phillarmonic.github.io/lspdev/schemas/suite.v1.json"
+	const want = "https://languageassembly.github.io/lspdev/schemas/suite.v1.json"
 	if got := doc["$id"]; got != want {
 		t.Fatalf("$id %v does not name the published URL %s", got, want)
 	}

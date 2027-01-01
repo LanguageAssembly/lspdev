@@ -15,14 +15,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/app/check"
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	apptest "github.com/phillarmonic/lspdev/internal/app/test"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/perf"
-	"github.com/phillarmonic/lspdev/internal/render"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/app/check"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	apptest "github.com/LanguageAssembly/lspdev/internal/app/test"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/perf"
+	"github.com/LanguageAssembly/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 func init() {

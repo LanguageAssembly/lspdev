@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 func init() { register("code_action", codeAction) }

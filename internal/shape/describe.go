@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
 )
 
 // describe renders a type the way the specification writes it.

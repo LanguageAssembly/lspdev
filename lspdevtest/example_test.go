@@ -4,7 +4,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/lspdevtest"
+	"github.com/LanguageAssembly/lspdev/lspdevtest"
 )
 
 // A server package tests itself against every suite in testdata, without

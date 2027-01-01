@@ -8,9 +8,9 @@ import (
 	"io"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/diff"
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/snapshot"
+	"github.com/LanguageAssembly/lspdev/internal/diff"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/snapshot"
 )
 
 // Report is what diff prints.

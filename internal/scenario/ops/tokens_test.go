@@ -3,7 +3,7 @@ package ops
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/client"
 )
 
 func TestStreamOptionsComeFromTheMetaModel(t *testing.T) {

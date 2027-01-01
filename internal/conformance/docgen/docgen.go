@@ -19,7 +19,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
 )
 
 var block = regexp.MustCompile(`(?s)<!-- rules:([A-Z]+) -->\n.*?<!-- /rules -->`)

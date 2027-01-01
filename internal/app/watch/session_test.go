@@ -10,9 +10,9 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/buildrun"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/watch"
+	"github.com/LanguageAssembly/lspdev/internal/buildrun"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/watch"
 )
 
 // script plays back build results and case outcomes, one per cycle.

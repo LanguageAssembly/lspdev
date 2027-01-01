@@ -3,8 +3,8 @@ package lab
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 )
 
 // TestExtractDeletesTheLastLineToTheEnd: a let on a last line with no

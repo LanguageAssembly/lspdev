@@ -3,8 +3,8 @@ package fixture_test
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/fixture"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/fixture"
 )
 
 func TestReplaceMovesMarkers(t *testing.T) {

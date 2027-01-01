@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/lspenum"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/lspenum"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 // labelled is one entry of a list result, by the name a user sees.

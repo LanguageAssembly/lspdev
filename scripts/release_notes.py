@@ -7,7 +7,7 @@ from pathlib import Path
 
 HEADING = re.compile(r"^## \[(?P<version>[^\]]+)\]")
 BLOCK_END = re.compile(r"^(?:## |\[[^\]]+\]:)")
-REPOSITORY = "https://github.com/phillarmonic/lspdev"
+REPOSITORY = "https://github.com/LanguageAssembly/lspdev"
 
 
 def find_section(lines: list[str], version: str) -> tuple[int, int]:

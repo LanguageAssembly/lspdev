@@ -12,7 +12,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/phillarmonic/lspdev/internal/version"
+	"github.com/LanguageAssembly/lspdev/internal/version"
 )
 
 // NewHeader starts a header with a fresh run ID and the current time.

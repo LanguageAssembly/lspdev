@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/lspenum"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/lspenum"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 func evalSymbols(want []schema.SymbolExpect, ctx *Context) Result {

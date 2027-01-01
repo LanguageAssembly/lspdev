@@ -3,9 +3,9 @@ package all_test
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/conftest"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/conftest"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all"
 )
 
 // Every registered rule must cite requirements that exist, under its own

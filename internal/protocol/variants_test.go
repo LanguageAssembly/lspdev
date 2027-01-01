@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
 )
 
 // TestOrTypesPickTheRightVariant checks the Go types decoding chooses, not

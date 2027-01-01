@@ -3,7 +3,7 @@
 package lsp318
 
 import (
-	"github.com/phillarmonic/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
 	"reflect"
 )
 

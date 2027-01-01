@@ -7,7 +7,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Violation is one broken rule.

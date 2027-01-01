@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/assert"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/assert"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 const hover = `{"contents":{"kind":"markdown","value":"let x = 1"},"range":{"start":{"line":1,"character":9},"end":{"line":1,"character":10}},"n":null}`

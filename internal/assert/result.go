@@ -11,7 +11,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/unidiff"
+	"github.com/LanguageAssembly/lspdev/internal/unidiff"
 )
 
 // Result is the outcome of one assertion.

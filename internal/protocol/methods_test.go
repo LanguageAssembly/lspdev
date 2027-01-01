@@ -3,8 +3,8 @@ package protocol_test
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
-	"github.com/phillarmonic/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
 )
 
 // TestEveryMessageHasTypes ties the method tables to the metaModels: every

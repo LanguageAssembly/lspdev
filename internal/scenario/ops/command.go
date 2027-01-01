@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
 )
 
 func init() { register("execute_command", executeCommand) }

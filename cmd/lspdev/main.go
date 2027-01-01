@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/phillarmonic/lspdev/internal/cli"
+	"github.com/LanguageAssembly/lspdev/internal/cli"
 )
 
 func main() {

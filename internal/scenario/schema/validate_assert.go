@@ -4,8 +4,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/jsonpath"
-	"github.com/phillarmonic/lspdev/internal/lspenum"
+	"github.com/LanguageAssembly/lspdev/internal/jsonpath"
+	"github.com/LanguageAssembly/lspdev/internal/lspenum"
 )
 
 func (v *validator) assertion(p string, a *Assertion, doc string, cs *caseScope) {

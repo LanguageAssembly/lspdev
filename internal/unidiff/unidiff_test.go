@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/unidiff"
+	"github.com/LanguageAssembly/lspdev/internal/unidiff"
 )
 
 func TestDiff(t *testing.T) {

@@ -1,8 +1,8 @@
 package lab
 
 import (
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
 )
 
 // Conversions between byte offsets, the document model, and wire types.

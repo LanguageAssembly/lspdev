@@ -7,7 +7,7 @@ import (
 	json "encoding/json/v2"
 	"fmt"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
 )
 
 // Model is one version of the metaModel.

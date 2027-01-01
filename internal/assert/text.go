@@ -6,8 +6,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
-	"github.com/phillarmonic/lspdev/internal/unidiff"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/unidiff"
 )
 
 // Text extracts the readable text of a result: a hover's contents, the

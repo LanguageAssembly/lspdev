@@ -4,9 +4,9 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/app/rules"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/app/rules"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 type stub struct{ m engine.Meta }

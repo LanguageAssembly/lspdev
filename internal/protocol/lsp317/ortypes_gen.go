@@ -5,7 +5,7 @@ package lsp317
 import (
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
-	"github.com/phillarmonic/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
 )
 
 // ProgressToken holds one of: int32, string.

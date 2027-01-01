@@ -9,14 +9,14 @@ server, breaks that server on purpose, reads the report, and writes the same
 findings as SARIF for code scanning. It takes about five minutes.
 
 You need Go 1.27. Installing lspdev on its own is one command,
-`go install github.com/phillarmonic/lspdev/cmd/lspdev@latest`. The lab server
+`go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest`. The lab server
 used here ships in the repository, so this walkthrough builds both from a
 checkout.
 
 ## 1. Build lspdev and the lab server
 
 ```bash
-git clone https://github.com/phillarmonic/lspdev
+git clone https://github.com/LanguageAssembly/lspdev
 cd lspdev
 go build -o bin/lspdev ./cmd/lspdev
 go build -o bin/lablsp ./testdata/servers/lablsp
@@ -128,7 +128,7 @@ scanning keeps the cells apart. This excerpt is trimmed to one result:
         "driver": {
           "name": "lspdev",
           "version": "0.1.0",
-          "informationUri": "https://phillarmonic.github.io/lspdev/reference/conformance-rules/",
+          "informationUri": "https://languageassembly.github.io/lspdev/reference/conformance-rules/",
           "rules": ["... 37 rule descriptors ..."]
         }
       },

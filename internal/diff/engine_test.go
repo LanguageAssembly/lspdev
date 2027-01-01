@@ -3,7 +3,7 @@ package diff
 import (
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/snapshot"
+	"github.com/LanguageAssembly/lspdev/internal/snapshot"
 )
 
 func snap(caps map[string]any, regs ...snapshot.Registration) *snapshot.Snapshot {

@@ -3,7 +3,7 @@ package cli
 import (
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 // Format selects how a command writes its result to stdout.

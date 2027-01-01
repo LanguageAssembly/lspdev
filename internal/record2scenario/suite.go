@@ -8,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/scenario/suitefile"
-	"github.com/phillarmonic/lspdev/internal/trace"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/suitefile"
+	"github.com/LanguageAssembly/lspdev/internal/trace"
 )
 
 // markerCandidates are delimiter pairs tried in order; the first whose

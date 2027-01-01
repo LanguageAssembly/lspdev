@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	apptest "github.com/phillarmonic/lspdev/internal/app/test"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all" // register every rule family
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
+	apptest "github.com/LanguageAssembly/lspdev/internal/app/test"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all" // register every rule family
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
 )
 
 // Result is how a Run went, for tests that want more than pass or fail.

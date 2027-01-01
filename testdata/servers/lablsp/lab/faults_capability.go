@@ -3,8 +3,8 @@ package lab
 import (
 	"encoding/json/jsontext"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Capability faults: a server that breaks the promises of its initialize

@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"runtime/pprof"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
 )
 
 // Request sends method once the session is initialized and decodes the

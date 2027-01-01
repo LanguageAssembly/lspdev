@@ -5,7 +5,7 @@ import (
 	json "encoding/json/v2"
 	"fmt"
 
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // Documents rebuilds the client's open documents from a recording's

@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/phillarmonic/lspdev/internal/version"
+	"github.com/LanguageAssembly/lspdev/internal/version"
 )
 
 // SmokeHost unpacks the host triple archive and runs the binary it contains:

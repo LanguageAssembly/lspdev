@@ -6,8 +6,8 @@ import (
 	"maps"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/document"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
 )
 
 func edit(t *testing.T, raw string) *lsp318.WorkspaceEdit {

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/config"
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/config"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 const sample = `# lspdev profiles

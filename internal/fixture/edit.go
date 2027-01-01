@@ -1,7 +1,7 @@
 package fixture
 
 import (
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // Replace returns a copy of the fixture with the range r, counted in enc,

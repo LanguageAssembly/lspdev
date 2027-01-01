@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 func TestMergeEnvOverridesAndSorts(t *testing.T) {

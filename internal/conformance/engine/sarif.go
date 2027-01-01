@@ -1,12 +1,12 @@
 package engine
 
 import (
-	"github.com/phillarmonic/lspdev/internal/render/sarif"
+	"github.com/LanguageAssembly/lspdev/internal/render/sarif"
 )
 
 // InformationURI is where SARIF consumers send people to learn about the
 // rules.
-const InformationURI = "https://phillarmonic.github.io/lspdev/reference/conformance-rules/"
+const InformationURI = "https://languageassembly.github.io/lspdev/reference/conformance-rules/"
 
 // SARIF converts the report into a SARIF 2.1.0 log. rules describes every
 // rule the session ran, in the order of Report.Rules; toolVersion is

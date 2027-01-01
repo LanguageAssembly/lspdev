@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/jsonrpc"
-	"github.com/phillarmonic/lspdev/internal/process"
-	"github.com/phillarmonic/lspdev/internal/transport"
+	"github.com/LanguageAssembly/lspdev/internal/jsonrpc"
+	"github.com/LanguageAssembly/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/transport"
 )
 
 const labURI = "file:///lab/main.lab"

@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	_ "github.com/phillarmonic/lspdev/internal/conformance/rules/all" // register every rule family
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/scenario/runner"
-	"github.com/phillarmonic/lspdev/internal/scenario/schema"
-	"github.com/phillarmonic/lspdev/internal/testkit"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	_ "github.com/LanguageAssembly/lspdev/internal/conformance/rules/all" // register every rule family
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/runner"
+	"github.com/LanguageAssembly/lspdev/internal/scenario/schema"
+	"github.com/LanguageAssembly/lspdev/internal/testkit"
 )
 
 func lab(t *testing.T, faults ...string) *session.Target {

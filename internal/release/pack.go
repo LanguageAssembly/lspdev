@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	modulePath     = "github.com/phillarmonic/lspdev"
+	modulePath     = "github.com/LanguageAssembly/lspdev"
 	binaryName     = "lspdev"
 	maxMemberBytes = 64 << 20
 )

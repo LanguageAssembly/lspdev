@@ -4,8 +4,8 @@ import (
 	"context"
 	"io"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/client"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/client"
 )
 
 // withSession opens a session on t, runs fn, and closes the session with

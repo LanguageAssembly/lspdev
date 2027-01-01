@@ -3,8 +3,8 @@ package cli
 import (
 	"io"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
-	"github.com/phillarmonic/lspdev/internal/render"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/render"
 )
 
 // exit turns a command's returned error into its exit class. On failure the

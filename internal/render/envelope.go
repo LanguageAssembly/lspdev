@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/phillarmonic/lspdev/internal/errclass"
+	"github.com/LanguageAssembly/lspdev/internal/errclass"
 )
 
 //nolint:govet // JSON key order follows the CLI contract envelope

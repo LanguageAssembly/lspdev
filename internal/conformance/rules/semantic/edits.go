@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/document"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/document"
 )
 
 // editsDoNotOverlap: no two edits of one TextEdit array touch the same

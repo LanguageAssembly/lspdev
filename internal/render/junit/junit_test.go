@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/render/junit"
+	"github.com/LanguageAssembly/lspdev/internal/render/junit"
 )
 
 func TestWrite(t *testing.T) {

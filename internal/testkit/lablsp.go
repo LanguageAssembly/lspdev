@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/phillarmonic/lspdev/internal/process"
+	"github.com/LanguageAssembly/lspdev/internal/process"
 )
 
 var lab struct {

@@ -9,11 +9,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	appcheck "github.com/phillarmonic/lspdev/internal/app/check"
-	"github.com/phillarmonic/lspdev/internal/app/session"
-	"github.com/phillarmonic/lspdev/internal/clientprofile"
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
+	appcheck "github.com/LanguageAssembly/lspdev/internal/app/check"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/clientprofile"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
 )
 
 // The reference calibration runs check against mature servers. Their

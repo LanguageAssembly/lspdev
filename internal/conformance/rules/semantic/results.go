@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/phillarmonic/lspdev/internal/conformance/engine"
+	"github.com/LanguageAssembly/lspdev/internal/conformance/engine"
 )
 
 // response returns a server response to method, decoded generically.

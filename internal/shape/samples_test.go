@@ -7,11 +7,11 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/phillarmonic/lspdev/internal/metamodel"
-	"github.com/phillarmonic/lspdev/internal/metamodel/data"
-	"github.com/phillarmonic/lspdev/internal/protocol"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp317"
-	"github.com/phillarmonic/lspdev/internal/protocol/lsp318"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel"
+	"github.com/LanguageAssembly/lspdev/internal/metamodel/data"
+	"github.com/LanguageAssembly/lspdev/internal/protocol"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp317"
+	"github.com/LanguageAssembly/lspdev/internal/protocol/lsp318"
 )
 
 var tables = map[string]*protocol.MethodTable{lsp317.Version: lsp317.Methods, lsp318.Version: lsp318.Methods}

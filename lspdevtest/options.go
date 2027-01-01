@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/phillarmonic/lspdev/internal/app/session"
+	"github.com/LanguageAssembly/lspdev/internal/app/session"
 )
 
 // Option configures Run or Check.
