@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	defaultVersion = "0.2.1"
+	defaultVersion = "0.3.0"
 	unknown        = "unknown"
 
 	// SnapshotSchemaVersion is the schema of the interface snapshots lspdev
