@@ -14,6 +14,14 @@ Unlike editor smoke tests or a hand-rolled JSON-RPC client, every violation
 lspdev reports names the spec section it breaks and a severity taken from the
 spec's own MUST, SHOULD, and MAY wording.
 
+Using a coding agent? Paste this and it does the setup:
+
+```text
+Read https://languageassembly.github.io/lspdev/llms.txt and set me up with lspdev.
+```
+
+Doing it yourself? Install it and point it at a server:
+
 ```bash
 go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest
 lspdev check --workspace . -- gopls serve
@@ -83,6 +91,7 @@ contract as an installable [skill](guides/ai-agents.md).
 - [Write declarative language server tests](guides/testing.md)
 - [How lspdev compares](compare.md) with pytest-lsp, editor testing, and a
   hand-rolled client
+- [Glossary](glossary.md): every term these pages use, with hover definitions
 - [FAQ](faq.md) and [compatibility](reference/compatibility.md)
 - [CLI reference](reference/cli/index.md): commands and exit classes
 

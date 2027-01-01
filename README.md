@@ -1,36 +1,50 @@
-# LSPDev: test a language server against the LSP specification
+<div align="center">
+  <img src="docs/assets/phillarmonic-symbol.png" alt="lspdev" width="120">
+  <h1>lspdev</h1>
+  <p><strong>Find the protocol bugs in your language server before an editor does.</strong></p>
+  <p>lspdev drives your server over stdio or TCP and checks every message against the official LSP 3.17 or 3.18 metaModel. Every violation names the spec section it breaks.</p>
+  <p>
+    <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&amp;logoColor=white" alt="Go 1.27"></a>
+    <a href="docs/reference/compatibility.md"><img src="https://img.shields.io/badge/LSP-3.17%20%7C%203.18-5B5BD6" alt="LSP 3.17 and 3.18"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
+    <a href=".github/workflows/ci.yml"><img src="https://github.com/LanguageAssembly/lspdev/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  </p>
+</div>
 
-For language server authors who only find protocol bugs when an editor
-misbehaves, lspdev is the conformance and test harness that drives your server
-over stdio or TCP and checks every message against the official LSP 3.17 or
-3.18 metaModel. Unlike editor smoke tests or a hand-rolled JSON-RPC client,
-every violation it reports names the spec section it breaks.
+**Using a coding agent?** Paste this and it does the setup:
 
-Documentation: [languageassembly.github.io/lspdev](https://languageassembly.github.io/lspdev/)
+```text
+Read https://languageassembly.github.io/lspdev/llms.txt and set me up with lspdev.
+```
+
+**Doing it yourself?** Install it and point it at your server:
+
+```bash
+go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest
+lspdev check --workspace . -- ./bin/my-server --stdio
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
+    <img src="docs/assets/hero-light.svg" alt="lspdev check reports rule LSP-SEM-004 for two overlapping edits in a quick fix, links the spec section, and exits with code 20" width="720">
+  </picture>
+</p>
+
+Full documentation: [languageassembly.github.io/lspdev](https://languageassembly.github.io/lspdev/)
 
 ## See it fail
 
-Point `lspdev check` at a server and a few source files. You write no tests:
-the server's advertised capabilities decide what gets probed. Here it catches
-a quick fix whose two edits overlap, which an editor would refuse to apply:
+You write no tests: the capabilities the server advertises decide what gets probed. In the picture, lspdev catches a quick fix whose two edits overlap, which an editor would refuse to apply. The output there is shortened. Run it in full from a checkout:
 
-```console
-$ ./bin/lspdev check --workspace testdata/check/lab -- ./bin/lablsp --fault semantic.overlapping-quickfix
-Checked lablsp 0.1.0 as vscode, LSP 3.17, utf-16: 2 files, 63 requests
-  exercised  hoverProvider        textDocument/hover        10
-  exercised  codeActionProvider   textDocument/codeAction   3
-  ...
-error   LSP-SEM-004 #138 server textDocument/codeAction .../main.lab /result/0/edit/changes/.../1: edit 1 (0:2-0:5) overlaps edit 0 (0:0-0:3)
-  https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textEditArray
-37 rules, LSP 3.17: 3 errors, 0 warnings, 0 info
-lspdev: 3 conformance violation(s) at error or above
-$ echo $?
-20
+```bash
+go build -o bin/ ./cmd/lspdev
+go build -o bin/lablsp ./testdata/servers/lablsp
+./bin/lspdev check --workspace testdata/check/lab -- ./bin/lablsp --fault semantic.overlapping-quickfix
 ```
 
-The same fix is offered in both workspace files, so one fault produces three
-violations across two rules. The lab server ships in this repository with 49
-named faults, one per rule it breaks, so you can reproduce this transcript from a checkout. The [first check tutorial](https://languageassembly.github.io/lspdev/tutorials/first-check/) walks through it.
+The server offers a fix in both workspace files, so this one fault produces three violations across two rules. The lab server in this repository has 49 named faults, one for each behaviour under test. The [first check tutorial](https://languageassembly.github.io/lspdev/tutorials/first-check/) walks through the report.
 
 ## Install
 
@@ -136,6 +150,8 @@ More in the [FAQ](https://languageassembly.github.io/lspdev/faq/).
 | Every rule                      | [Conformance rules](https://languageassembly.github.io/lspdev/reference/conformance-rules/)  |
 | Versions, transports, platforms | [Compatibility](https://languageassembly.github.io/lspdev/reference/compatibility/)          |
 | GitHub Actions                  | [GitHub Actions](https://languageassembly.github.io/lspdev/guides/github-actions/)           |
+| Terms used in these pages       | [Glossary](https://languageassembly.github.io/lspdev/glossary/)                          |
+| Why it is built this way        | [Founding decisions](https://languageassembly.github.io/lspdev/adr/0001-founding-decisions/) |
 | AI agents and the skill         | [AI agents](https://languageassembly.github.io/lspdev/guides/ai-agents/)                     |
 | When something goes wrong       | [Troubleshooting](https://languageassembly.github.io/lspdev/guides/troubleshooting/)         |
 

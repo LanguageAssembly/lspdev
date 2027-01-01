@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `llms.txt` now opens with a setup guide a coding agent can follow: check, install, set up, verify, and what lspdev does not do. The page index comes after it.
+- A glossary with hover definitions across the documentation site, and a record of the founding decisions.
+
 ### Changed
 
 - The `lspdev` agent skill moved to the `LanguageAssembly/ai-skills` catalog. Register that catalog and reinstall the skill from it.

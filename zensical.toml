@@ -24,7 +24,73 @@ invalid_link_anchors = true
 
 [project.plugins.llmstxt]
 enabled = true
-markdown_description = "lspdev drives a Language Server Protocol server over stdio or TCP, checks every message against the official LSP 3.17 or 3.18 metaModel with spec-cited violations, and locks hover, diagnostics, completion, navigation, and autofix behaviour in declarative scenarios or go test."
+markdown_description = '''
+lspdev drives a Language Server Protocol server over stdio or TCP and checks every message against the official LSP 3.17 or 3.18 metaModel. Every violation names the spec section it breaks.
+
+Source: https://github.com/LanguageAssembly/lspdev
+
+You are setting lspdev up for the person you work with. Find out how their language server is built and started first, make the smallest change that fits the project, and ask before changing files they did not mention.
+
+## Check
+
+Run `lspdev version`. When it prints a version, skip to Set up. `go install` needs Go 1.27 or newer; the release archives need no Go toolchain.
+
+## Install
+
+With Go:
+
+```sh
+go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest
+```
+
+Without Go, download the archive for Linux, macOS or Windows (`amd64` or `arm64`) from https://github.com/LanguageAssembly/lspdev/releases, check it against `SHA256SUMS`, and put the binary on `PATH`.
+
+## Set up
+
+Build the server, then point `check` at it and at a directory with a few source files it understands. Everything after `--` is the server's own command line:
+
+```sh
+lspdev --format json check --workspace testdata/examples -- ./bin/my-server --stdio
+```
+
+No tests are needed: the capabilities the server advertises decide what gets probed. `check` never writes to the workspace itself, but it runs the commands the server's code actions carry. Add `--no-commands` when those could write files.
+
+With their approval, add this to the project instructions their coding agent reads, such as `AGENTS.md`:
+
+```text
+After changing the language server, build it and run:
+lspdev --format json check --workspace testdata/examples -- ./bin/my-server --stdio
+Branch on the exit code. 20 and 30 are bugs to fix; 60 means rerun, not fix.
+Never add --allow to make a check pass.
+```
+
+In GitHub Actions, install it with `LanguageAssembly/setup-lspdev@v1` and an exact `version`.
+
+## Verify
+
+Branch on the exit code, never on the text:
+
+- 0: nothing to report.
+- 2: the lspdev command or `lspdev.toml` is wrong. Fix that, not the server.
+- 10: the server did not start or could not be reached. Read stderr.
+- 20: the server broke the protocol. `result` carries the rule ID, a JSON pointer and the spec link.
+- 30: a scenario expectation failed. Decide whether the server or the suite is wrong.
+- 40: the advertised interface changed. Confirm it was intended before updating the snapshot.
+- 50: a performance budget was exceeded.
+- 60: undecided. Rerun with a longer `--timeout` before changing any code.
+- 70: a bug in lspdev itself.
+
+Report the violations to the person before fixing them, unless they asked for fixes.
+
+## Know what it does not do
+
+- It tests servers, not editors or LSP clients.
+- It speaks stdio and TCP. Named pipes and Node IPC are out of scope.
+- It does not check every requirement yet. Spec coverage, listed below, says which ones it does.
+- A passing run means no checked rule was broken. It is not proof that the server is correct.
+
+The pages below are available as Markdown.
+'''
 
 [project.plugins.llmstxt.sections]
 "Start here" = [
@@ -33,6 +99,7 @@ markdown_description = "lspdev drives a Language Server Protocol server over std
   { "tutorials/drun-language-server.md" = "Test the drun language server with an lspdev scenario suite and triage what the conformance checks report." },
   { "tutorials/pog-language-server.md" = "Test the POG language server, whose identifiers carry accents, and check that every position is counted in UTF-16 code units." },
   { "compare.md" = "lspdev compared with pytest-lsp, editor smoke testing, and a hand-rolled JSON-RPC client: what each does well and when to pick it." },
+  { "glossary.md" = "Definitions for the protocol, conformance and scenario terms the lspdev documentation uses." },
   { "faq.md" = "Answers to common questions about lspdev: which servers it works with, how strict it is, false positives, safety, and what it does not do." },
 ]
 "Guides" = [
@@ -91,6 +158,7 @@ markdown_description = "lspdev drives a Language Server Protocol server over std
   { "reference/cli/watch.md" = "Rebuild a server on change, promote only good builds, and rerun suites or check." },
 ]
 "Contributing" = [
+  { "adr/0001-founding-decisions.md" = "The decisions lspdev is built on and the reason for each one." },
   { "contributing/index.md" = "How lspdev is built and how to contribute to it." },
   { "contributing/architecture.md" = "How the lspdev source tree is laid out, which packages depend on which, and the design rules that keep it modular." },
   { "contributing/rules.md" = "How the conformance engine runs rules over a session, and how to add a rule with its citation, lab fault, and tests." },
@@ -232,3 +300,9 @@ custom_checkbox = true
 
 [project.markdown_extensions.toc]
 permalink = true
+
+[project.markdown_extensions.zensical_glossary]
+glossary_file = "glossary.md"
+heading_level = 2
+first_only = true
+base_url = "/lspdev/glossary/"
