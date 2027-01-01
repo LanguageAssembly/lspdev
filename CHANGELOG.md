@@ -12,11 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Breaking:** lspdev moved to The Language Assembly, and its module path is now `github.com/LanguageAssembly/lspdev`. Change the path in `go install` commands and in `lspdevtest` imports. Versions up to v0.2.1 declare the old path, so they install only from `github.com/phillarmonic/lspdev`.
 - The documentation and the scenario suite JSON Schema moved to `https://languageassembly.github.io/lspdev/`, and the old site no longer answers. Update the `$schema` comment in existing suites so editors can validate them again. The suite format is unchanged.
+- The setup action moved to `LanguageAssembly/setup-lspdev`. Change the owner in every `uses:` line.
 - Updated `golang.org/x/sys` past GO-2026-5024, a Windows integer overflow that lspdev does not call, and took the latest patch releases of `jsonschema-go` and `yaml`.
 
 ### Fixed
 
-- The installation and GitHub Actions guides describe `phillarmonic/setup-lspdev`, which they still listed as planned.
+- The installation and GitHub Actions guides describe the `setup-lspdev` action, which they still listed as planned.
 
 ## [0.2.1] - 2026-12-04
 

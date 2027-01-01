@@ -61,11 +61,11 @@ upgrade on purpose and read the changelog.
 ## Install from a release archive
 
 Each release attaches six checksummed archives, one per OS and architecture.
-[`phillarmonic/setup-lspdev`](https://github.com/phillarmonic/setup-lspdev)
+[`LanguageAssembly/setup-lspdev`](https://github.com/LanguageAssembly/setup-lspdev)
 installs one, verifies it against `SHA256SUMS`, and puts it on `PATH`:
 
 ```yaml
-      - uses: phillarmonic/setup-lspdev@v1
+      - uses: LanguageAssembly/setup-lspdev@v1
         with:
           version: v0.2.1
 ```
