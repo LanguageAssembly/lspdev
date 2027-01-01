@@ -10,7 +10,7 @@ project "lspdev" version "0.2.1":
 		uv
 		# Pinned to the version ci.yml installs, so `xdrun lint` on a laptop
 		# reports what CI reports. A patch bump here is a deliberate change.
-		golangci-lint >= "2.15.0" <= "2.15.0" provision
+		golangci-lint >= "2.16.0" <= "2.16.0" provision
 		gosec provision
 		govulncheck provision
 
@@ -93,6 +93,7 @@ task "prepare-release" means "Prepare and verify a developer-selected release ve
 	update match "name = \x22lspdev\x22\nversion = \x22(?P<value>[^\x22]+)\x22" in "uv.lock" to "{$release_version}" or fail
 	update match "(?m)^        run: go install github\.com/LanguageAssembly/lspdev/cmd/lspdev@v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
 	update match "(?m)^Replace .v(?P<value>[0-9]+\.[0-9]+\.[0-9]+). with the version you tested against\. Pinning means a new$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
+	update match "(?m)^          version: v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
 	update match "(?m)^          version=(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
 	update match "(?m)^`@v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)`, so a new release never changes a passing build\.$" in "docs/reference/installation.md" to "{$release_version}" or fail
 	step "Running the quality gate on the release commit"

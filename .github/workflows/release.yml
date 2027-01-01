@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  GOLANGCI_LINT_VERSION: v2.15.0
+  GOLANGCI_LINT_VERSION: v2.16.0
   GOSEC_VERSION: v2.30.0
   GOVULNCHECK_VERSION: v1.9.0
 
@@ -125,9 +125,8 @@ jobs:
           name: lspdev-dist
           path: dist/
           if-no-files-found: error
-      # Only a tag publishes. The setup-lspdev action is planned and will
-      # consume these archive names; until it exists, this is where a user
-      # downloads a pinned binary by hand.
+      # Only a tag publishes. The phillarmonic/setup-lspdev action downloads
+      # these archives by name, so renaming them breaks its users.
       - if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v3
         with:

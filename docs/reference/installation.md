@@ -97,8 +97,8 @@ needed for arguments with spaces. Platform caveats are in
 
 ## In GitHub Actions
 
-[`phillarmonic/setup-lspdev`](https://github.com/phillarmonic/setup-lspdev) is
-planned and will install a release archive, check it against `SHA256SUMS`, and
-add it to `PATH`. Until it ships, pin the module version with `go install` in
-the workflow. The full gate is in
+[`phillarmonic/setup-lspdev`](https://github.com/phillarmonic/setup-lspdev)
+installs a release archive, checks it against `SHA256SUMS`, and adds it to
+`PATH`. Give it an exact version, or pin the module version with `go install`
+in a job that already sets up Go. The full gate is in
 [Run lspdev in GitHub Actions](../guides/github-actions.md).

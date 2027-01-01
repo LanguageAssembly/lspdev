@@ -61,9 +61,17 @@ upgrade on purpose and read the changelog.
 ## Install from a release archive
 
 Each release attaches six checksummed archives, one per OS and architecture.
-[`phillarmonic/setup-lspdev`](https://github.com/phillarmonic/setup-lspdev) is
-planned to install one, verify it against `SHA256SUMS`, and put it on `PATH`.
-Until it ships, download and check the archive by hand:
+[`phillarmonic/setup-lspdev`](https://github.com/phillarmonic/setup-lspdev)
+installs one, verifies it against `SHA256SUMS`, and puts it on `PATH`:
+
+```yaml
+      - uses: phillarmonic/setup-lspdev@v1
+        with:
+          version: v0.2.1
+```
+
+Give it an exact version, as the workflow above does. To install without the
+action, download and check the archive by hand:
 
 ```yaml
       - name: Install lspdev
@@ -77,8 +85,8 @@ Until it ships, download and check the archive by hand:
           sudo install -m 0755 lspdev /usr/local/bin/lspdev
 ```
 
-`go install` in the workflow above stays the simplest option while the action
-does not exist, because it needs no download host and follows `go.sum`.
+`go install` in the workflow above is the simplest option when the job already
+sets up Go, because the module is checked against the Go checksum database.
 
 ## What fails the job
 
