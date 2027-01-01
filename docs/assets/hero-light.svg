@@ -11,15 +11,15 @@
   <text x="360" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606a">lspdev: a fault, its rule and its exit code</text>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve">
     <text x="28" y="87" fill="#0969da" font-weight="600">$ lspdev check --workspace testdata/check/lab -- \</text>
-    <text x="28" y="108" fill="#0969da" font-weight="600">    lablsp --fault semantic.overlapping-quickfix</text>
+    <text x="28" y="108" fill="#0969da" font-weight="600">    lablsp --fault semantic.overlapping-quickfix</text>
     <text x="28" y="129" fill="#1f2328">Checked lablsp 0.1.0 as vscode, LSP 3.17, utf-16: 2 files, 63 requests</text>
-    <text x="28" y="150" fill="#1a7f37">  exercised  hoverProvider        textDocument/hover        10</text>
-    <text x="28" y="171" fill="#1a7f37">  exercised  codeActionProvider   textDocument/codeAction   3</text>
-    <text x="28" y="192" fill="#57606a">  ...</text>
-    <text x="28" y="213" fill="#cf222e" font-weight="600">error   LSP-SEM-004 #138 server textDocument/codeAction .../main.lab</text>
-    <text x="28" y="234" fill="#cf222e" font-weight="600">        edit 1 (0:2-0:5) overlaps edit 0 (0:0-0:3)</text>
-    <text x="28" y="255" fill="#57606a">  .../language-server-protocol/specifications/lsp/3.17/specification/</text>
-    <text x="28" y="276" fill="#57606a">  #textEditArray</text>
+    <text x="28" y="150" fill="#1a7f37">  exercised  hoverProvider        textDocument/hover        10</text>
+    <text x="28" y="171" fill="#1a7f37">  exercised  codeActionProvider   textDocument/codeAction   3</text>
+    <text x="28" y="192" fill="#57606a">  ...</text>
+    <text x="28" y="213" fill="#cf222e" font-weight="600">error   LSP-SEM-004 #138 server textDocument/codeAction .../main.lab</text>
+    <text x="28" y="234" fill="#cf222e" font-weight="600">        edit 1 (0:2-0:5) overlaps edit 0 (0:0-0:3)</text>
+    <text x="28" y="255" fill="#57606a">  .../language-server-protocol/specifications/lsp/3.17/specification/</text>
+    <text x="28" y="276" fill="#57606a">  #textEditArray</text>
     <text x="28" y="297" fill="#1f2328" font-weight="600">37 rules, LSP 3.17: 3 errors, 0 warnings, 0 info</text>
     <text x="28" y="339" fill="#0969da" font-weight="600">$ echo $?</text>
     <text x="28" y="360" fill="#cf222e" font-weight="600">20</text>

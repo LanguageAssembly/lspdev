@@ -10,10 +10,6 @@ Language Server Protocol. It drives your server through the whole lifecycle
 over stdio or TCP and checks every message against the official LSP 3.17 or
 3.18 metaModel.
 
-Unlike editor smoke tests or a hand-rolled JSON-RPC client, every violation
-lspdev reports names the spec section it breaks and a severity taken from the
-spec's own MUST, SHOULD, and MAY wording.
-
 Using a coding agent? Paste this and it does the setup:
 
 ```text
@@ -26,6 +22,10 @@ Doing it yourself? Install it and point it at a server:
 go install github.com/LanguageAssembly/lspdev/cmd/lspdev@latest
 lspdev check --workspace . -- gopls serve
 ```
+
+Unlike editor smoke tests or a hand-rolled JSON-RPC client, every violation
+lspdev reports names the spec section it breaks and a severity taken from the
+spec's own MUST, SHOULD, and MAY wording.
 
 ## What a finding looks like
 
