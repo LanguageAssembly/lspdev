@@ -64,12 +64,13 @@ produced it.
 
 The same guidance ships as an agent skill, so a repository that tests an LSP
 server can install it instead of retyping a block. The skill lives in
-[phillarmonic/ai-skills](https://github.com/phillarmonic/ai-skills/tree/master/skills/lspdev)
+[LanguageAssembly/ai-skills](https://github.com/LanguageAssembly/ai-skills/tree/master/skills/lspdev)
 and [Repertoire](https://phillarmonic.github.io/repertoire-ai/) installs it
 into every agent you use and pins it with a lockfile you commit:
 
 ```bash
-repertoire add lspdev --catalog phillarmonic
+repertoire catalog add https://github.com/LanguageAssembly/ai-skills.git --name language-assembly
+repertoire add lspdev --catalog language-assembly
 ```
 
 The skill carries what this page summarizes: target selection, the JSON
