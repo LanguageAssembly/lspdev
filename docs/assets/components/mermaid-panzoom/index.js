@@ -1,59 +1,49 @@
 import { enhanceAllSvgHighlighting } from "./highlights.js";
 import { installViewer } from "./viewer.js";
 
-const ENHANCED_ATTR = "data-mermaid-panzoom-bound";
+const FRAME_CLASS = "mermaid-zoomable";
 const ACTIONS_ATTR = "data-mermaid-panzoom-actions";
 const INDEX_ATTR = "data-mermaid-panzoom-index";
 const SHOW_INLINE_ACTIONS_ATTR = "data-mermaid-fullscreen-callout";
 
 const viewer = installViewer();
-const sourceByBlock = new WeakMap();
+const sourceByFrame = new WeakMap();
 let pageObserver = null;
 
-function shouldShowInlineActions(block) {
+function shouldShowInlineActions(frame) {
   return Boolean(
-    block.closest(`[${SHOW_INLINE_ACTIONS_ATTR}="true"], .mermaid-fullscreen-callout`),
+    frame.closest(`[${SHOW_INLINE_ACTIONS_ATTR}="true"], .mermaid-fullscreen-callout`),
   );
 }
 
-function openBlock(block) {
-  return viewer.openBlock(block, sourceByBlock.get(block) || "");
+function openFrame(frame) {
+  const block = frame.querySelector(":scope > .mermaid");
+  if (!block) return undefined;
+  return viewer.openBlock(block, sourceByFrame.get(frame) || "");
 }
 
-function enhanceMermaidBlock(block, blockIndex = -1) {
-  if (!(block instanceof HTMLElement)) return;
-  if (block.getAttribute(ENHANCED_ATTR) === "true") return;
-
-  const source = block.querySelector(":scope > code")?.textContent || "";
-  if (source) sourceByBlock.set(block, source);
-  if (blockIndex >= 0) {
-    block.setAttribute(INDEX_ATTR, String(blockIndex));
-  }
-
-  block.setAttribute(ENHANCED_ATTR, "true");
-  block.classList.add("mermaid-zoomable");
-  block.title = "Open fullscreen diagram viewer";
+// Zensical replaces the fence with a new element that draws the diagram in a
+// closed shadow root, and a shadow host does not display its own children. So
+// the controls live in a frame around the block. The frame also survives that
+// replacement, and it keeps the button's text out of the diagram source.
+function createFrame(block) {
+  const frame = document.createElement("div");
+  frame.className = FRAME_CLASS;
+  frame.title = "Open fullscreen diagram viewer";
+  block.replaceWith(frame);
+  frame.appendChild(block);
 
   const trigger = document.createElement("button");
   trigger.type = "button";
   trigger.className = "mermaid-zoom-trigger";
   trigger.textContent = "Fullscreen";
   trigger.setAttribute("aria-label", "Open fullscreen diagram viewer");
+  frame.appendChild(trigger);
 
-  trigger.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    void openBlock(block);
-  });
+  // The button's own click bubbles up to the frame.
+  frame.addEventListener("click", () => void openFrame(frame));
 
-  block.appendChild(trigger);
-
-  const actionsSibling = block.nextElementSibling;
-  const shouldShowActions = shouldShowInlineActions(block);
-  if (
-    shouldShowActions &&
-    (!actionsSibling || actionsSibling.getAttribute(ACTIONS_ATTR) !== "true")
-  ) {
+  if (shouldShowInlineActions(frame)) {
     const actions = document.createElement("div");
     actions.className = "mermaid-zoom-actions";
     actions.setAttribute(ACTIONS_ATTR, "true");
@@ -61,23 +51,26 @@ function enhanceMermaidBlock(block, blockIndex = -1) {
       <button type="button" class="mermaid-zoom-actions__button">Open fullscreen diagram</button>
       <span class="mermaid-zoom-actions__hint">Pan with two-finger scroll. Zoom with pinch or Ctrl/Cmd + wheel.</span>
     `;
-
-    actions.querySelector("button").addEventListener("click", (event) => {
-      event.preventDefault();
-      void openBlock(block);
-    });
-
-    block.insertAdjacentElement("afterend", actions);
-  } else if (!shouldShowActions && actionsSibling?.getAttribute(ACTIONS_ATTR) === "true") {
-    actionsSibling.remove();
+    actions.querySelector("button").addEventListener("click", () => void openFrame(frame));
+    frame.insertAdjacentElement("afterend", actions);
   }
 
-  block.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLElement && event.target.closest(".mermaid-zoom-trigger")) return;
-    void openBlock(block);
-  });
+  return frame;
+}
 
-  // Install edge highlighting on the rendered SVG
+function enhanceMermaidBlock(block, blockIndex = -1) {
+  if (!(block instanceof HTMLElement)) return;
+  // The viewer can hold the live diagram itself while it is open.
+  if (block.closest(".mermaid-panzoom-overlay")) return;
+
+  const source = block.querySelector(":scope > code")?.textContent || "";
+  if (blockIndex >= 0) block.setAttribute(INDEX_ATTR, String(blockIndex));
+
+  const parent = block.parentElement;
+  const frame = parent?.classList.contains(FRAME_CLASS) ? parent : createFrame(block);
+  if (source) sourceByFrame.set(frame, source);
+
+  // Reaches only diagrams outside a closed shadow root.
   enhanceAllSvgHighlighting(block);
 }
 
@@ -112,7 +105,6 @@ function installObserver() {
     const indices = new Map(Array.from(document.querySelectorAll(".mermaid"), (block, index) => [block, index]));
     affectedBlocks.forEach((block) => {
       enhanceMermaidBlock(block, indices.get(block) ?? -1);
-      enhanceAllSvgHighlighting(block);
     });
   });
 
