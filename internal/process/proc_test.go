@@ -243,3 +243,30 @@ func TestRingKeepsTail(t *testing.T) {
 		t.Fatalf("ring %q dropped %d", r.String(), r.Dropped())
 	}
 }
+
+func TestStderrTailCompleteAfterChildExits(t *testing.T) {
+	spec := helperSpec(t, "stderr-exit")
+	spec.StderrLimit = 64
+	p := startHelper(t, spec)
+	if err := p.Wait(); err != nil {
+		t.Fatalf("wait: %v", err)
+	}
+	if tail := p.Stderr(); len(tail) != 64 || !strings.HasSuffix(tail, "TAIL") {
+		t.Fatalf("tail %q", tail)
+	}
+	if p.StderrDropped() != int64(256<<10+4-64) {
+		t.Fatalf("dropped %d", p.StderrDropped())
+	}
+}
+
+func TestAwaitPrefersExitedChildOverContext(t *testing.T) {
+	p := &Proc{waitDone: make(chan struct{})}
+	close(p.waitDone)
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	for range 200 {
+		if !p.await(ctx) {
+			t.Fatal("await did not report an already exited child")
+		}
+	}
+}

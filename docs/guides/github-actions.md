@@ -33,7 +33,7 @@ jobs:
           go-version: "1.27"
 
       - name: Install lspdev
-        run: go install github.com/LanguageAssembly/lspdev/cmd/lspdev@v0.3.0
+        run: go install github.com/LanguageAssembly/lspdev/cmd/lspdev@v0.3.1
 
       - name: Build the server
         run: go build -o bin/my-server ./cmd/my-server
@@ -54,7 +54,7 @@ jobs:
         run: lspdev diff testdata/lsp/baseline.json -- ./bin/my-server
 ```
 
-Replace `v0.3.0` with the version you tested against. Pinning means a new
+Replace `v0.3.1` with the version you tested against. Pinning means a new
 lspdev release, which may add rules, never turns a green build red on its own;
 upgrade on purpose and read the changelog.
 
@@ -67,7 +67,7 @@ installs one, verifies it against `SHA256SUMS`, and puts it on `PATH`:
 ```yaml
       - uses: LanguageAssembly/setup-lspdev@v1
         with:
-          version: v0.3.0
+          version: v0.3.1
 ```
 
 Give it an exact version, as the workflow above does. To install without the
@@ -76,7 +76,7 @@ action, download and check the archive by hand:
 ```yaml
       - name: Install lspdev
         run: |
-          version=0.3.0
+          version=0.3.1
           archive=lspdev_${version}_linux_amd64.tar.gz
           base=https://github.com/LanguageAssembly/lspdev/releases/download/v${version}
           curl -fsSLO "$base/$archive" -O "$base/SHA256SUMS"

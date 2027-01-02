@@ -29,6 +29,10 @@ const (
 	InvalidContentLength AnomalyKind = "invalid-content-length"
 	// ExcessiveContentLength: a Content-Length above the reader's limit.
 	ExcessiveContentLength AnomalyKind = "excessive-content-length"
+	// HeaderTooLarge: the header block reached the reader's header limit
+	// before its terminating blank line. No LSP clause sets a header size,
+	// so this is a limit of lspdev, not a violation by the server.
+	HeaderTooLarge AnomalyKind = "header-too-large"
 	// LegacyCharset: charset=utf8, which the specification accepts only for
 	// backwards compatibility.
 	LegacyCharset AnomalyKind = "legacy-charset"
@@ -54,8 +58,9 @@ const (
 var AnomalyKinds = []AnomalyKind{
 	LFSeparator, StrayBytes, MalformedHeader, MissingHeaderSpace, HeaderCase,
 	UnknownHeader, DuplicateHeader, MissingContentLength, InvalidContentLength,
-	ExcessiveContentLength, LegacyCharset, UnsupportedCharset, TruncatedHeader,
-	TruncatedBody, InvalidUTF8, InvalidJSON, ContentLengthShort, ContentLengthLong,
+	ExcessiveContentLength, HeaderTooLarge, LegacyCharset, UnsupportedCharset,
+	TruncatedHeader, TruncatedBody, InvalidUTF8, InvalidJSON, ContentLengthShort,
+	ContentLengthLong,
 }
 
 // Anomaly is one framing departure, located by its byte offset from the

@@ -1,10 +1,7 @@
 import { enhanceAllSvgHighlighting } from "./highlights.js";
 
 const OVERLAY_ID = "mermaid-panzoom-overlay";
-const ENHANCED_ATTR = "data-mermaid-panzoom-bound";
-const ACTIONS_ATTR = "data-mermaid-panzoom-actions";
 const INDEX_ATTR = "data-mermaid-panzoom-index";
-const SHOW_INLINE_ACTIONS_ATTR = "data-mermaid-fullscreen-callout";
 const SCALE_MIN = 0.35;
 const SCALE_MAX = 4;
 const SCALE_STEP = 1.15;
@@ -12,6 +9,7 @@ const MERMAID_MODULE_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid
 
 let mermaidApiPromise = null;
 let mermaidSourcesPromise = null;
+let mermaidSourcesUrl = "";
 let mermaidRenderCounter = 0;
 
 function clamp(value, min, max) {
@@ -84,9 +82,13 @@ async function loadMermaidApi() {
   return mermaidApiPromise;
 }
 
+// Instant navigation changes the page without reloading this module, so the
+// sources are kept for one address only.
 async function loadMermaidSources() {
-  if (!mermaidSourcesPromise) {
-    mermaidSourcesPromise = fetch(window.location.href, { credentials: "same-origin" })
+  const url = window.location.href.split("#")[0];
+  if (!mermaidSourcesPromise || mermaidSourcesUrl !== url) {
+    mermaidSourcesUrl = url;
+    mermaidSourcesPromise = fetch(url, { credentials: "same-origin" })
       .then((response) => response.text())
       .then((html) => {
         const doc = new DOMParser().parseFromString(html, "text/html");

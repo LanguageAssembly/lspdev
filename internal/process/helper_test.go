@@ -42,6 +42,14 @@ func runHelper(mode string) int {
 	case "early-exit":
 		fmt.Fprint(os.Stderr, "boom: missing config")
 		return 3
+	case "exit-self":
+		// Exit by itself without reading or waiting for stdin EOF.
+		printJSON(map[string]bool{"ok": true})
+		return 0
+	case "stderr-exit":
+		// A large final stderr write, then exit by itself.
+		_, _ = os.Stderr.Write([]byte(strings.Repeat("s", 256<<10) + "TAIL"))
+		return 0
 	case "last-words":
 		// A large final write that is still in the pipe when the child exits.
 		_, _ = os.Stdout.Write([]byte(strings.Repeat("y", 256<<10) + "\nEND\n"))
@@ -60,6 +68,9 @@ func runHelper(mode string) int {
 		printJSON(map[string]int{"pid": pid})
 		time.Sleep(time.Hour)
 	default:
+		if code, ok := runPlatformHelper(mode); ok {
+			return code
+		}
 		drainStdin()
 	}
 	return 0

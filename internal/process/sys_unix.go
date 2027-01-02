@@ -4,6 +4,7 @@ package process
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"os/exec"
 	"syscall"
@@ -35,6 +36,11 @@ func (sysState) killTree(p *os.Process) error {
 func signalGroup(p *os.Process, sig syscall.Signal) error {
 	if p == nil {
 		return nil
+	}
+	// A pid of 1 or less cannot be negated into a safe process group id;
+	// kill(-1, ...) signals every process the user owns.
+	if p.Pid <= 1 {
+		return fmt.Errorf("process: refusing to signal process group with pid %d", p.Pid)
 	}
 	err := syscall.Kill(-p.Pid, sig)
 	if errors.Is(err, syscall.ESRCH) {

@@ -17,6 +17,7 @@ func FuzzReader(f *testing.F) {
 	f.Fuzz(func(t *testing.T, data []byte) {
 		r := NewReader(bytes.NewReader(data))
 		r.SetMaxBodySize(1 << 16)
+		r.SetMaxHeaderSize(1 << 12)
 		var raw int64
 		for range 64 {
 			start := r.Offset()

@@ -51,6 +51,10 @@ func runHelper(mode string, args []string) int {
 		return 4
 	case "never-connect":
 		time.Sleep(time.Hour)
+	default:
+		if code, ok := runPlatformHelper(mode); ok {
+			return code
+		}
 	}
 	if err != nil && !errors.Is(err, jsonrpc.ErrClosed) && !errors.Is(err, io.EOF) {
 		fmt.Fprintln(os.Stderr, err)

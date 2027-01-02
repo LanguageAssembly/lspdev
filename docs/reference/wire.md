@@ -42,6 +42,7 @@ report can say "byte 1873: header line ends in LF, not CRLF".
 | `missing-content-length` | A header block without `Content-Length`. | no |
 | `invalid-content-length` | A `Content-Length` that is not a non-negative decimal integer. | no |
 | `excessive-content-length` | A `Content-Length` above the limit (64 MiB by default). | no |
+| `header-too-large` | A header block reached the limit before its blank line (256 KiB by default), including stray lines before the headers. | no |
 | `truncated-header` | The stream ended inside a header block. | no |
 | `truncated-body` | The stream ended before `Content-Length` bytes arrived. | no |
 
@@ -50,7 +51,7 @@ first byte of a bad header line, the first invalid UTF-8 byte, or the first
 byte after the JSON value for `content-length-long`. Offsets count from the
 start of the connection, not the frame, so they line up with a recording.
 
-When a frame cannot be delimited (the last five rows), the connection ends.
+When a frame cannot be delimited (the last six rows), the connection ends.
 There is no safe way to find the next message without a length.
 
 ## Requests, responses, and cancellation

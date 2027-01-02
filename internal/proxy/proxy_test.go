@@ -22,6 +22,39 @@ type syncBuffer struct {
 	mu sync.Mutex
 }
 
+// TestHeaderTooLargeLineIsForwardedByteForByte checks the trap: a line longer
+// than the header limit stops the reader with ErrHeaderTooLarge, and the proxy
+// still forwards every byte and keeps reading to the next good frame.
+func TestHeaderTooLargeLineIsForwardedByteForByte(t *testing.T) {
+	longLine := strings.Repeat("x", int(jsonrpc.DefaultMaxHeaderSize)+4096) + "\r\n"
+	editor := longLine + frame(`{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}`)
+	reply := frame(`{"jsonrpc":"2.0","id":1,"result":{"capabilities":{}}}`)
+	var atServer, atEditor syncBuffer
+	link := transport.Pipe(t.Context(), scripted(len(editor), reply, &atServer))
+	inR, inW := io.Pipe()
+	defer func() { _ = inW.Close() }()
+	go func() { _, _ = io.WriteString(inW, editor) }()
+	var seen events
+	res := Run(t.Context(), inR, &atEditor, link, Options{Tap: seen.tap})
+
+	if got := atServer.Bytes(); string(got) != editor {
+		t.Fatalf("server got %d bytes, editor sent %d; first difference at %d", len(got), len(editor), diffAt(got, editor))
+	}
+	if got := atEditor.Bytes(); string(got) != reply {
+		t.Fatalf("editor got %q, want %q", got, reply)
+	}
+	if res.Ended != ServerEnded {
+		t.Errorf("ended by %s", res.Ended)
+	}
+	seen.mu.Lock()
+	defer seen.mu.Unlock()
+	if !slices.ContainsFunc(seen.list, func(ev jsonrpc.Event) bool {
+		return slices.ContainsFunc(ev.Anomalies, func(a jsonrpc.Anomaly) bool { return a.Kind == jsonrpc.HeaderTooLarge })
+	}) {
+		t.Fatal("tap did not record header-too-large")
+	}
+}
+
 func (s *syncBuffer) Write(p []byte) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

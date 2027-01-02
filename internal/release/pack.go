@@ -20,8 +20,16 @@ import (
 const (
 	modulePath     = "github.com/LanguageAssembly/lspdev"
 	binaryName     = "lspdev"
+	licenseName    = "LICENSE"
+	noticesName    = "THIRD_PARTY_NOTICES.md"
 	maxMemberBytes = 64 << 20
 )
+
+type archiveMember struct {
+	Name   string
+	Source string
+	Mode   os.FileMode
+}
 
 // Target is one GOOS/GOARCH pair for a release archive.
 type Target struct {
@@ -99,6 +107,9 @@ func Pack(opt Options) error {
 	if err := os.MkdirAll(opt.OutDir, 0o750); err != nil {
 		return err
 	}
+	if err := validateInputs(opt.Root); err != nil {
+		return err
+	}
 	if err := cleanOutput(opt.OutDir); err != nil {
 		return err
 	}
@@ -120,6 +131,16 @@ func Pack(opt Options) error {
 		return nil
 	}
 	return SmokeHost(opt)
+}
+
+func validateInputs(root string) error {
+	for _, name := range []string{licenseName, noticesName} {
+		path := filepath.Join(root, name)
+		if _, err := os.Stat(path); err != nil {
+			return fmt.Errorf("release: required input %s: %w", path, err)
+		}
+	}
+	return nil
 }
 
 // cleanOutput removes archives and sums from an earlier run, so a release
@@ -154,13 +175,8 @@ func packTarget(opt Options, t Target, modTime time.Time) (string, string, error
 		return "", "", err
 	}
 	archive := filepath.Join(opt.OutDir, name)
-	var err error
-	if t.GOOS == "windows" {
-		err = writeZip(archive, member, staging, modTime)
-	} else {
-		err = writeTarGz(archive, member, staging, modTime)
-	}
-	if err != nil {
+	members := archiveMembers(opt, t, staging)
+	if err := writeArchive(archive, t.GOOS, members, modTime); err != nil {
 		return "", "", err
 	}
 	sum, err := fileSHA256(archive)
@@ -185,42 +201,39 @@ func buildTarget(opt Options, t Target, staging string) error {
 	return nil
 }
 
-func writeTarGz(archive, name, src string, modTime time.Time) error {
+func archiveMembers(opt Options, t Target, staging string) []archiveMember {
+	return []archiveMember{
+		{Name: executableNameFor(t.GOOS), Source: staging, Mode: 0o755},
+		{Name: licenseName, Source: filepath.Join(opt.Root, licenseName), Mode: 0o644},
+		{Name: noticesName, Source: filepath.Join(opt.Root, noticesName), Mode: 0o644},
+	}
+}
+
+func writeArchive(archive, goos string, members []archiveMember, modTime time.Time) error {
+	sort.Slice(members, func(i, j int) bool { return members[i].Name < members[j].Name })
+	if goos == "windows" {
+		return writeZip(archive, members, modTime)
+	}
+	return writeTarGz(archive, members, modTime)
+}
+
+func writeTarGz(archive string, members []archiveMember, modTime time.Time) (retErr error) {
 	f, err := os.Create(archive) //nolint:gosec // G304: path is dist output we control
 	if err != nil {
 		return err
 	}
-	defer func() { _ = f.Close() }()
+	defer func() {
+		if cerr := f.Close(); retErr == nil && cerr != nil {
+			retErr = cerr
+		}
+	}()
 	gw := gzip.NewWriter(f)
 	gw.ModTime = modTime
 	tw := tar.NewWriter(gw)
-	info, err := os.Stat(src)
-	if err != nil {
-		return err
-	}
-	hdr, err := tar.FileInfoHeader(info, "")
-	if err != nil {
-		return err
-	}
-	hdr.Name = name
-	hdr.Uid = 0
-	hdr.Gid = 0
-	hdr.Uname = ""
-	hdr.Gname = ""
-	hdr.ModTime = modTime
-	hdr.AccessTime = time.Time{}
-	hdr.ChangeTime = time.Time{}
-	hdr.Mode = 0o755
-	if headerErr := tw.WriteHeader(hdr); headerErr != nil {
-		return headerErr
-	}
-	in, err := os.Open(src) //nolint:gosec // G304: staging binary we just built
-	if err != nil {
-		return err
-	}
-	defer func() { _ = in.Close() }()
-	if copyErr := copyLimited(tw, in); copyErr != nil {
-		return copyErr
+	for _, member := range members {
+		if err := writeTarMember(tw, member, modTime); err != nil {
+			return err
+		}
 	}
 	if closeErr := tw.Close(); closeErr != nil {
 		return closeErr
@@ -228,26 +241,60 @@ func writeTarGz(archive, name, src string, modTime time.Time) error {
 	return gw.Close()
 }
 
-func writeZip(archive, name, src string, modTime time.Time) error {
-	f, err := os.Create(archive) //nolint:gosec // G304: path is dist output we control
+func writeTarMember(tw *tar.Writer, member archiveMember, modTime time.Time) error {
+	info, err := os.Stat(member.Source)
 	if err != nil {
 		return err
 	}
-	defer func() { _ = f.Close() }()
-	zw := zip.NewWriter(f)
-	hdr := &zip.FileHeader{Name: name, Method: zip.Deflate, Modified: modTime}
-	hdr.SetMode(0o755)
-	w, err := zw.CreateHeader(hdr)
-	if err != nil {
-		return err
+	hdr := &tar.Header{
+		Typeflag: tar.TypeReg,
+		Name:     member.Name,
+		Mode:     int64(member.Mode),
+		Size:     info.Size(),
+		ModTime:  modTime,
+		Format:   tar.FormatUSTAR,
 	}
-	in, err := os.Open(src) //nolint:gosec // G304: staging binary we just built
+	if werr := tw.WriteHeader(hdr); werr != nil {
+		return werr
+	}
+	in, err := os.Open(member.Source)
 	if err != nil {
 		return err
 	}
 	defer func() { _ = in.Close() }()
-	if copyErr := copyLimited(w, in); copyErr != nil {
-		return copyErr
+	return copyLimited(tw, in)
+}
+
+func writeZip(archive string, members []archiveMember, modTime time.Time) (retErr error) {
+	f, err := os.Create(archive) //nolint:gosec // G304: path is dist output we control
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if cerr := f.Close(); retErr == nil && cerr != nil {
+			retErr = cerr
+		}
+	}()
+	zw := zip.NewWriter(f)
+	for _, member := range members {
+		hdr := &zip.FileHeader{Name: member.Name, Method: zip.Deflate, Modified: modTime}
+		hdr.SetMode(member.Mode)
+		w, err := zw.CreateHeader(hdr)
+		if err != nil {
+			return err
+		}
+		in, err := os.Open(member.Source)
+		if err != nil {
+			return err
+		}
+		copyErr := copyLimited(w, in)
+		closeErr := in.Close()
+		if copyErr != nil {
+			return copyErr
+		}
+		if closeErr != nil {
+			return closeErr
+		}
 	}
 	return zw.Close()
 }

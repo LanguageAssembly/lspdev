@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [0.3.1] - 2027-01-02
+
+### Added
+
 - `llms.txt` now opens with a setup guide a coding agent can follow: check, install, set up, verify, and what lspdev does not do. The page index comes after it.
 - A glossary with hover definitions across the documentation site, and a record of the founding decisions.
 
@@ -18,6 +26,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - The installation and `version` references say that `go install` of a module version reports an `unknown` commit and build time. They had promised `vcs_time`.
+- The frame reader now limits a header block to 256 KiB with the `header-too-large` anomaly, grows message bodies as bytes arrive instead of reserving a false `Content-Length`, and the proxy still forwards an over-long header line byte for byte.
+- Process `Close` and `Wait` now bound the stderr and stdout drain so an escaped descendant holding a pipe cannot hang shutdown, and a child that already exited is no longer reported as a forced shutdown or a context error.
+- Process and build process group signalling now refuses a pid of 1 or less, so an invalid pid can never signal every process of the user.
+- Closing a stdio server now waits briefly for the last messages it wrote before it exited. Some could be lost before.
+- The Fullscreen button on documentation diagrams is visible again.
+- Release archives now contain `LICENSE` and `THIRD_PARTY_NOTICES.md` at the root beside the binary, with the license texts for the Go standard library and runtime and every linked Go module.
 
 ## [0.3.0] - 2027-01-01
 
@@ -83,7 +97,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Waiting for push diagnostics now settles when the server publishes without a `version`.
 - File URIs with Windows drive letters (including an encoded `c%3A`), UNC shares, spaces, and non-ASCII names now round-trip on every platform, and location assertions treat drive-letter case and encoding as equal.
 
-[Unreleased]: https://github.com/LanguageAssembly/lspdev/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/LanguageAssembly/lspdev/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/LanguageAssembly/lspdev/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/LanguageAssembly/lspdev/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/LanguageAssembly/lspdev/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/LanguageAssembly/lspdev/compare/v0.1.0...v0.2.0
