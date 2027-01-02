@@ -36,8 +36,11 @@ GitHub Releases attach checksummed archives for Linux, macOS, and Windows on
 amd64 and arm64:
 
 `lspdev_<version>_<os>_<arch>.tar.gz` for Linux and macOS, and `.zip` for
-Windows. Each archive contains one binary, `lspdev` or `lspdev.exe`, and
-`SHA256SUMS` sits beside them in GNU `sha256sum` two-space format.
+Windows. Each archive contains the binary `lspdev` or `lspdev.exe` at the
+archive root, `LICENSE` with the MIT license of lspdev, and
+`THIRD_PARTY_NOTICES.md` with the license texts for the Go standard library
+and runtime and every Go module linked into the binary. `SHA256SUMS` sits
+beside the archives in GNU `sha256sum` two-space format.
 
 Pack them locally:
 

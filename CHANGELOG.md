@@ -18,6 +18,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - The installation and `version` references say that `go install` of a module version reports an `unknown` commit and build time. They had promised `vcs_time`.
+- The frame reader now limits a header block to 256 KiB with the `header-too-large` anomaly, grows message bodies as bytes arrive instead of reserving a false `Content-Length`, and the proxy still forwards an over-long header line byte for byte.
+- Process `Close` and `Wait` now bound the stderr and stdout drain so an escaped descendant holding a pipe cannot hang shutdown, and a child that already exited is no longer reported as a forced shutdown or a context error.
+- Process and build process group signalling now refuses a pid of 1 or less, so an invalid pid can never signal every process of the user.
+- Closing a stdio server now waits briefly for the last messages it wrote before it exited. Some could be lost before.
+- The Fullscreen button on documentation diagrams is visible again.
+- Release archives now contain `LICENSE` and `THIRD_PARTY_NOTICES.md` at the root beside the binary, with the license texts for the Go standard library and runtime and every linked Go module.
 
 ## [0.3.0] - 2027-01-01
 
