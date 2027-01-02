@@ -19,13 +19,20 @@ const (
 	HeaderContentType   = "Content-Type"
 )
 
-// DefaultMaxBodySize bounds the Content-Length a Reader accepts.
-const DefaultMaxBodySize = 64 << 20
+// Default limits on one frame. The body limit bounds the Content-Length the
+// reader accepts. The header limit counts every byte before the blank line
+// that ends the header block, including stray lines and blank lines before the
+// first header, because those bytes also accumulate in Frame.Raw.
+const (
+	DefaultMaxBodySize   = 64 << 20
+	DefaultMaxHeaderSize = 256 << 10
+)
 
 // Errors that end a stream: the next frame cannot be located.
 var (
 	ErrNoContentLength = errors.New("jsonrpc: frame has no usable Content-Length")
 	ErrBodyTooLarge    = errors.New("jsonrpc: Content-Length exceeds the limit")
+	ErrHeaderTooLarge  = errors.New("jsonrpc: header block exceeds the limit")
 )
 
 // Header is one header line as it appeared on the wire.
@@ -50,18 +57,26 @@ type Frame struct {
 
 // Reader reads frames from a byte stream.
 type Reader struct {
-	r           *bufio.Reader
-	off         int64
-	maxBodySize int64
+	r             *bufio.Reader
+	off           int64
+	maxBodySize   int64
+	maxHeaderSize int64
 }
 
-// NewReader returns a Reader with DefaultMaxBodySize.
+// NewReader returns a Reader with DefaultMaxBodySize and DefaultMaxHeaderSize.
 func NewReader(r io.Reader) *Reader {
-	return &Reader{r: bufio.NewReader(r), maxBodySize: DefaultMaxBodySize}
+	return &Reader{
+		r:             bufio.NewReader(r),
+		maxBodySize:   DefaultMaxBodySize,
+		maxHeaderSize: DefaultMaxHeaderSize,
+	}
 }
 
 // SetMaxBodySize changes the largest Content-Length the reader accepts.
 func (r *Reader) SetMaxBodySize(n int64) { r.maxBodySize = n }
+
+// SetMaxHeaderSize changes the largest header block the reader accepts.
+func (r *Reader) SetMaxHeaderSize(n int64) { r.maxHeaderSize = n }
 
 // Offset returns the number of bytes consumed so far.
 func (r *Reader) Offset() int64 { return r.off }
@@ -76,17 +91,42 @@ func (r *Reader) Read() (*Frame, error) {
 		return f, err
 	}
 	f.BodyOffset = r.off
-	f.Body = make([]byte, length)
-	n, err := io.ReadFull(r.r, f.Body)
-	r.off += int64(n)
-	f.Raw = append(f.Raw, f.Body[:n]...)
-	if err != nil {
-		f.Body = f.Body[:n]
-		f.add(TruncatedBody, r.off, fmt.Sprintf("got %d of %d bytes", n, length))
-		return f, io.ErrUnexpectedEOF
+	if err := r.readBody(f, length); err != nil {
+		return f, err
 	}
 	checkBody(f)
 	return f, nil
+}
+
+// readBody grows the body as bytes arrive instead of allocating Content-Length
+// up front, so a lying header cannot reserve the whole limit.
+func (r *Reader) readBody(f *Frame, length int64) error {
+	const chunkSize = 32 << 10
+	initial := min(length, int64(chunkSize))
+	f.Body = make([]byte, 0, initial)
+	if length == 0 {
+		return nil
+	}
+	var chunk [chunkSize]byte
+	remaining := length
+	for remaining > 0 {
+		want := int(min(remaining, int64(len(chunk))))
+		n, err := r.r.Read(chunk[:want])
+		if n > 0 {
+			f.Body = append(f.Body, chunk[:n]...)
+			f.Raw = append(f.Raw, chunk[:n]...)
+			r.off += int64(n)
+			remaining -= int64(n)
+		}
+		if remaining == 0 {
+			return nil
+		}
+		if err != nil {
+			f.add(TruncatedBody, r.off, fmt.Sprintf("got %d of %d bytes", int64(len(f.Body)), length))
+			return io.ErrUnexpectedEOF
+		}
+	}
+	return nil
 }
 
 func (f *Frame) add(kind AnomalyKind, off int64, detail string) {
@@ -97,12 +137,14 @@ func (f *Frame) add(kind AnomalyKind, off int64, detail string) {
 func (r *Reader) readHeaders(f *Frame) (int64, error) {
 	length := int64(-1)
 	seen := map[string]bool{}
+	var used int64
 	for {
-		lineStart := r.off
-		line, err := r.r.ReadBytes('\n')
-		r.off += int64(len(line))
-		f.Raw = append(f.Raw, line...)
+		line, lineStart, err := r.readHeaderLine(f, &used)
 		if err != nil {
+			if errors.Is(err, ErrHeaderTooLarge) {
+				f.add(HeaderTooLarge, r.off, fmt.Sprintf("header block reached limit of %d bytes", r.maxHeaderSize))
+				return 0, ErrHeaderTooLarge
+			}
 			if len(f.Raw) == 0 && errors.Is(err, io.EOF) {
 				return 0, io.EOF
 			}
@@ -167,6 +209,29 @@ func (r *Reader) readHeaders(f *Frame) (int64, error) {
 		return 0, ErrBodyTooLarge
 	}
 	return length, nil
+}
+
+// readHeaderLine reads one line without consuming more than the header limit.
+// used counts every byte of the header block read so far.
+func (r *Reader) readHeaderLine(f *Frame, used *int64) ([]byte, int64, error) {
+	lineStart := r.off
+	var line []byte
+	for {
+		if *used >= r.maxHeaderSize {
+			return line, lineStart, ErrHeaderTooLarge
+		}
+		b, err := r.r.ReadByte()
+		if err != nil {
+			return line, lineStart, err
+		}
+		r.off++
+		*used++
+		line = append(line, b)
+		f.Raw = append(f.Raw, b)
+		if b == '\n' {
+			return line, lineStart, nil
+		}
+	}
 }
 
 // parseHeader splits "Name: value", recording malformed forms.

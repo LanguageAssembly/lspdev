@@ -150,7 +150,7 @@ func (p *pumps) copy(src io.Reader, dst io.Writer, dir jsonrpc.Direction) {
 				return
 			}
 		}
-		if err != nil && !errors.Is(err, jsonrpc.ErrNoContentLength) && !errors.Is(err, jsonrpc.ErrBodyTooLarge) {
+		if err != nil && !errors.Is(err, jsonrpc.ErrNoContentLength) && !errors.Is(err, jsonrpc.ErrBodyTooLarge) && !errors.Is(err, jsonrpc.ErrHeaderTooLarge) {
 			return
 		}
 	}
