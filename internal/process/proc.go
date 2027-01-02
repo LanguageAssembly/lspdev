@@ -14,21 +14,31 @@ import (
 // ErrGraceElapsed reports that a shutdown phase ran out of time.
 var ErrGraceElapsed = errors.New("shutdown grace period elapsed")
 
+// stderrDrainTimeout and stdoutDrainTimeout bound how long Close waits for a
+// pipe copy after the process tree is killed. An escaped descendant can hold
+// the pipes open indefinitely; after this wait the parent end is closed.
+const (
+	stderrDrainTimeout = 200 * time.Millisecond
+	stdoutDrainTimeout = 200 * time.Millisecond
+)
+
 // Proc is a live child. Stdin and Stdout are the exclusive LSP byte stream.
 type Proc struct {
-	waitErr    error
-	closeErr   error
-	cmd        *exec.Cmd
-	stdin      *os.File
-	stdout     *os.File
-	stderr     *ring
-	waitDone   chan struct{}
-	stderrDone chan struct{}
-	closing    chan struct{}
-	sys        sysState
-	grace      time.Duration
-	closeOnce  sync.Once
-	forced     atomic.Bool
+	waitErr         error
+	closeErr        error
+	cmd             *exec.Cmd
+	stdin           *os.File
+	stdout          *stdoutPipe
+	stderrPipe      *os.File
+	stderr          *ring
+	waitDone        chan struct{}
+	stderrDone      chan struct{}
+	closing         chan struct{}
+	sys             sysState
+	grace           time.Duration
+	closeOnce       sync.Once
+	stderrCloseOnce sync.Once
+	forced          atomic.Bool
 }
 
 // Stdin is the write end of the child's standard input.
@@ -96,7 +106,8 @@ func (p *Proc) Close(ctx context.Context) error {
 		close(p.closing)
 		_ = p.stdin.Close()
 		p.closeErr = p.escalate(ctx)
-		<-p.stderrDone
+		p.waitStderr()
+		p.waitStdout()
 		p.sys.release()
 		if p.closeErr == nil {
 			p.closeErr = p.exitErr()
@@ -121,17 +132,78 @@ func (p *Proc) escalate(ctx context.Context) error {
 	return nil
 }
 
-// await reports whether the child exited within one grace period.
+// exited reports whether the child is already gone.
+func (p *Proc) exited() bool {
+	select {
+	case <-p.waitDone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Exited reports whether the child has already exited.
+func (p *Proc) Exited() bool { return p.exited() }
+
+// await reports whether the child exited within one grace period. An exit
+// that already happened wins over a context that has ended since.
 func (p *Proc) await(ctx context.Context) bool {
+	if p.exited() {
+		return true
+	}
 	timer := time.NewTimer(p.grace)
 	defer timer.Stop()
 	select {
 	case <-p.waitDone:
 		return true
 	case <-timer.C:
-		return false
+		return p.exited()
 	case <-ctx.Done():
-		return false
+		return p.exited()
+	}
+}
+
+// waitStderr waits a short, bounded time for the stderr copy, then closes the
+// parent end so an escaped descendant holding it cannot block shutdown.
+func (p *Proc) waitStderr() {
+	if p.stderrPipe == nil {
+		<-p.stderrDone
+		return
+	}
+	select {
+	case <-p.stderrDone:
+		return
+	default:
+	}
+	timer := time.NewTimer(stderrDrainTimeout)
+	defer timer.Stop()
+	select {
+	case <-p.stderrDone:
+	case <-timer.C:
+		p.stderrCloseOnce.Do(func() { _ = p.stderrPipe.Close() })
+		<-p.stderrDone
+	}
+}
+
+// waitStdout gives a stdout reader a short, bounded time to reach EOF, then
+// closes the parent end so an escaped descendant holding stdout open cannot
+// block it forever. The reader may be busy between two reads, so what counts is
+// that it has started. If nobody has read stdout, it stays open.
+func (p *Proc) waitStdout() {
+	if !p.stdout.started.Load() {
+		return
+	}
+	select {
+	case <-p.stdout.eof:
+		return
+	default:
+	}
+	timer := time.NewTimer(stdoutDrainTimeout)
+	defer timer.Stop()
+	select {
+	case <-p.stdout.eof:
+	case <-timer.C:
+		_ = p.stdout.Close()
 	}
 }
 
@@ -147,7 +219,7 @@ func (p *Proc) reap() {
 // exitErr classifies the exit once stderr is fully read, so the error
 // carries the child's last words.
 func (p *Proc) exitErr() error {
-	<-p.stderrDone
+	p.waitStderr()
 	if p.waitErr == nil {
 		return nil
 	}

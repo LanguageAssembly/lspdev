@@ -56,10 +56,18 @@ func (l *Link) Conn(opts jsonrpc.Options) *jsonrpc.Conn {
 // server is stopped and joined. It is safe to call more than once.
 func (l *Link) Close(ctx context.Context) error {
 	l.closeOnce.Do(func() {
-		_ = l.stream.Close()
 		var errs []error
-		if l.proc != nil {
+		if l.mode == ModeStdio && l.proc != nil {
+			// Stop the server first while stdout stays open, so the read
+			// loop drains the last frames. Proc.Close bounds the wait when
+			// an escaped descendant holds stdout open.
 			errs = append(errs, l.proc.Close(ctx))
+			_ = l.stream.Close()
+		} else {
+			_ = l.stream.Close()
+			if l.proc != nil {
+				errs = append(errs, l.proc.Close(ctx))
+			}
 		}
 		if l.stop != nil {
 			errs = append(errs, l.stop(ctx))

@@ -131,10 +131,13 @@ func (c *Client) Close(ctx context.Context) error {
 		c.mu.Lock()
 		c.state = StateExited
 		c.mu.Unlock()
+		// Stop the link first so a stdio server's stdout stays open while
+		// the read loop drains its last frames. Link.Close bounds that wait
+		// when an escaped descendant holds stdout open.
+		err = c.link.Close(ctx)
 		// The stream error is noise: the server may have closed it first,
 		// and the link reports how the server itself ended.
 		_ = c.conn.Close()
-		err = c.link.Close(ctx)
 	})
 	return err
 }

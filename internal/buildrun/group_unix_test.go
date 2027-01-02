@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -63,4 +64,13 @@ func assertGone(t *testing.T, pid int) {
 		time.Sleep(25 * time.Millisecond)
 	}
 	t.Fatalf("process %d is still running", pid)
+}
+
+func TestKillGroupRefusesInvalidPID(t *testing.T) {
+	for _, pid := range []int{-1, 0, 1} {
+		cmd := &exec.Cmd{Process: &os.Process{Pid: pid}}
+		if err := killGroup(cmd); err == nil {
+			t.Errorf("killGroup pid %d: got nil error, want refusal", pid)
+		}
+	}
 }

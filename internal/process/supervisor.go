@@ -38,7 +38,8 @@ func Start(ctx context.Context, spec Spec) (*Proc, error) {
 	p := &Proc{
 		cmd:        cmd,
 		stdin:      pipes.parentIn,
-		stdout:     pipes.parentOut,
+		stdout:     newStdoutPipe(pipes.parentOut),
+		stderrPipe: pipes.parentErr,
 		stderr:     newRing(spec.StderrLimit),
 		grace:      grace,
 		waitDone:   make(chan struct{}),
@@ -76,6 +77,8 @@ func Start(ctx context.Context, spec Spec) (*Proc, error) {
 		// it skip the grace periods.
 		select {
 		case <-ctx.Done():
+			// A child that exited before the context ended was not stopped
+			// by it, so its exit must not be blamed on the deadline.
 			_ = p.Close(ctx)
 		case <-p.closing:
 		}

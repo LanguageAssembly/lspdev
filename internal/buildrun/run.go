@@ -176,7 +176,7 @@ func defaultRun(ctx context.Context, argv []string, dir string, env []string, st
 	err := cmd.Run()
 	if ctx.Err() != nil {
 		// The leader may be gone while the rest of its group still runs.
-		killGroup(cmd)
+		_ = killGroup(cmd)
 		return ctx.Err()
 	}
 	return err
